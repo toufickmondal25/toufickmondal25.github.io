@@ -96,6 +96,38 @@
       transform: rotate(45deg);
     }
 
+    /* Transparent Floating Book Card with Outline & Click Glow */
+    @keyframes floatBook {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .floating-book-card {
+      background: transparent !important;
+      border: 1px solid rgba(var(--accent-rgb), 0.28);
+      animation: floatBook 4.5s ease-in-out infinite;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+      position: relative;
+    }
+
+    .floating-book-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.85);
+      box-shadow: 0 0 32px rgba(var(--accent-rgb), 0.22);
+      animation-play-state: paused;
+    }
+
+    .floating-book-card:active {
+      transform: scale(0.97) !important;
+      border-color: var(--accent-light);
+      box-shadow: 0 0 55px rgba(var(--accent-rgb), 0.65), inset 0 0 22px rgba(var(--accent-rgb), 0.25);
+    }
+
+    /* Staggered floating timing so books don't move identically */
+    .book-card:nth-child(2) { animation-delay: 0.7s; }
+    .book-card:nth-child(3) { animation-delay: 1.4s; }
+    .book-card:nth-child(4) { animation-delay: 0.4s; }
+    .book-card:nth-child(5) { animation-delay: 1.1s; }
+
     /* Scroll Reveal Animation */
     .reveal {
       opacity: 0;
@@ -107,7 +139,7 @@
       transform: translateY(0);
     }
 
-    /* Card Lift Effect */
+    /* Card Lift Effect for Gallery Sections */
     .card-hover {
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
     }
@@ -127,6 +159,7 @@
       
       <!-- Desktop Menu -->
       <div class="hidden md:flex space-x-7 text-sm text-[#d8cfc4]">
+        <a href="#about" class="theme-hover transition">About</a>
         <a href="#books" class="theme-hover transition">Books</a>
         <a href="#wisdom" class="theme-hover transition">Wisdom</a>
         <a href="#photography" class="theme-hover transition">Shutterstock</a>
@@ -215,14 +248,14 @@
         </div>
       </div>
 
-      <!-- Right Column: Static Book Cover Card -->
+      <!-- Right Column: Transparent Floating Book Cover -->
       <div class="md:col-span-5 flex justify-center md:justify-end">
         <a href="https://www.amazon.com/Letters-Never-Sent-Spoken-Until-Delivered-ebook/dp/B0HV1M27M6" target="_blank" rel="noopener noreferrer" class="group block bg-transparent">
-          <div class="w-64 sm:w-80 bg-transparent rounded-2xl overflow-hidden shadow-2xl border theme-border">
+          <div class="w-64 sm:w-80 bg-transparent rounded-2xl overflow-hidden floating-book-card p-2">
             <img id="featured-book-img" 
                  src="latest-book.jpg.png" 
                  alt="Letters Never Sent by Toufick Mondal" 
-                 class="w-full h-auto object-contain group-hover:scale-105 transition duration-700" />
+                 class="w-full h-auto object-contain bg-transparent rounded-xl group-hover:scale-105 transition duration-700" />
           </div>
         </a>
       </div>
@@ -241,7 +274,7 @@
     </div>
   </section>
 
-  <!-- Books with Genre Filter -->
+  <!-- Books with Genre Filter & Transparent Floating Cards -->
   <section id="books" class="py-20 px-6 bg-white/[0.015] border-t theme-border">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-8 reveal">
@@ -262,12 +295,12 @@
         </button>
       </div>
 
-      <div id="books-grid" class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <div id="books-grid" class="grid sm:grid-cols-2 md:grid-cols-3 gap-7">
         
         <!-- Book 1: Heal First, Love Later -->
-        <div data-category="self-help" class="book-card glass rounded-2xl p-5 flex flex-col justify-between group card-hover reveal">
+        <div data-category="self-help" class="book-card floating-book-card rounded-2xl p-5 flex flex-col justify-between group reveal">
           <div>
-            <a href="https://www.amazon.com/Heal-First-Love-Later-Emotional-ebook/dp/B0HBV9RCMN" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-black/40 aspect-[2/3] border theme-border">
+            <a href="https://www.amazon.com/Heal-First-Love-Later-Emotional-ebook/dp/B0HBV9RCMN" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-transparent aspect-[2/3] border theme-border">
               <img src="Heal First, Love Later.jpg" 
                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80';"
                    alt="Heal First, Love Later by Toufick Mondal" 
@@ -279,14 +312,14 @@
           </div>
           <div class="flex gap-3">
             <a href="https://www.amazon.com/Heal-First-Love-Later-Emotional-ebook/dp/B0HBV9RCMN" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg theme-bg text-xs font-semibold">Amazon ↗</a>
-            <a href="https://books2read.com/u/bz05yD" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg glass text-[#f6f1eb] text-xs font-medium hover:bg-white/10 transition">All Stores ↗</a>
+            <a href="https://books2read.com/u/bz05yD" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg border theme-border text-[#f6f1eb] text-xs font-medium theme-hover transition">All Stores ↗</a>
           </div>
         </div>
 
         <!-- Book 2: The Reset Button -->
-        <div data-category="self-help" class="book-card glass rounded-2xl p-5 flex flex-col justify-between group card-hover reveal">
+        <div data-category="self-help" class="book-card floating-book-card rounded-2xl p-5 flex flex-col justify-between group reveal">
           <div>
-            <a href="https://www.amazon.com/Reset-Button-Rebuild-Your-Inside-ebook/dp/B0F4DR45WL" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-black/40 aspect-[2/3] border theme-border">
+            <a href="https://www.amazon.com/Reset-Button-Rebuild-Your-Inside-ebook/dp/B0F4DR45WL" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-transparent aspect-[2/3] border theme-border">
               <img src="The Reset Button.jpg" 
                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80';"
                    alt="The Reset Button by Toufick Mondal" 
@@ -298,14 +331,14 @@
           </div>
           <div class="flex gap-3">
             <a href="https://www.amazon.com/Reset-Button-Rebuild-Your-Inside-ebook/dp/B0F4DR45WL" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg theme-bg text-xs font-semibold">Amazon ↗</a>
-            <a href="https://books2read.com/theresetbutton" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg glass text-[#f6f1eb] text-xs font-medium hover:bg-white/10 transition">All Stores ↗</a>
+            <a href="https://books2read.com/theresetbutton" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg border theme-border text-[#f6f1eb] text-xs font-medium theme-hover transition">All Stores ↗</a>
           </div>
         </div>
 
         <!-- Book 3: Your Focus Your Future -->
-        <div data-category="self-help" class="book-card glass rounded-2xl p-5 flex flex-col justify-between group card-hover reveal">
+        <div data-category="self-help" class="book-card floating-book-card rounded-2xl p-5 flex flex-col justify-between group reveal">
           <div>
-            <a href="https://www.amazon.com/Your-Focus-your-Future-Attention-ebook/dp/B0F4C4DND9" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-black/40 aspect-[2/3] border theme-border">
+            <a href="https://www.amazon.com/Your-Focus-your-Future-Attention-ebook/dp/B0F4C4DND9" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-transparent aspect-[2/3] border theme-border">
               <img src="Your Focus Your Future.png" 
                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=600&q=80';"
                    alt="Your Focus Your Future by Toufick Mondal" 
@@ -317,14 +350,14 @@
           </div>
           <div class="flex gap-3">
             <a href="https://www.amazon.com/Your-Focus-your-Future-Attention-ebook/dp/B0F4C4DND9" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg theme-bg text-xs font-semibold">Amazon ↗</a>
-            <a href="https://books2read.com/your-focus-your-future" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg glass text-[#f6f1eb] text-xs font-medium hover:bg-white/10 transition">All Stores ↗</a>
+            <a href="https://books2read.com/your-focus-your-future" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg border theme-border text-[#f6f1eb] text-xs font-medium theme-hover transition">All Stores ↗</a>
           </div>
         </div>
 
         <!-- Book 4: Where Broken Roads Meet -->
-        <div data-category="fiction" class="book-card glass rounded-2xl p-5 flex flex-col justify-between group card-hover reveal">
+        <div data-category="fiction" class="book-card floating-book-card rounded-2xl p-5 flex flex-col justify-between group reveal">
           <div>
-            <a href="https://www.amazon.com/Where-Broken-Roads-Toufick-Mondal-ebook/dp/B0GX2ZH8KY" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-black/40 aspect-[2/3] border theme-border">
+            <a href="https://www.amazon.com/Where-Broken-Roads-Toufick-Mondal-ebook/dp/B0GX2ZH8KY" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-transparent aspect-[2/3] border theme-border">
               <img src="Where Broken Roads Meet.png" 
                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80';"
                    alt="Where Broken Roads Meet by Toufick Mondal" 
@@ -336,14 +369,14 @@
           </div>
           <div class="flex gap-3">
             <a href="https://www.amazon.com/Where-Broken-Roads-Toufick-Mondal-ebook/dp/B0GX2ZH8KY" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg theme-bg text-xs font-semibold">Amazon ↗</a>
-            <a href="https://books2read.com/u/zpDB12" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg glass text-[#f6f1eb] text-xs font-medium hover:bg-white/10 transition">All Stores ↗</a>
+            <a href="https://books2read.com/u/zpDB12" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg border theme-border text-[#f6f1eb] text-xs font-medium theme-hover transition">All Stores ↗</a>
           </div>
         </div>
 
         <!-- Book 5: Letters Never Sent -->
-        <div data-category="fiction" class="book-card glass rounded-2xl p-5 flex flex-col justify-between group card-hover reveal">
+        <div data-category="fiction" class="book-card floating-book-card rounded-2xl p-5 flex flex-col justify-between group reveal">
           <div>
-            <a href="https://www.amazon.com/Letters-Never-Sent-Spoken-Until-Delivered-ebook/dp/B0HV1M27M6" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-black/40 aspect-[2/3] border theme-border">
+            <a href="https://www.amazon.com/Letters-Never-Sent-Spoken-Until-Delivered-ebook/dp/B0HV1M27M6" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-transparent aspect-[2/3] border theme-border">
               <img src="Letters Never Sent.png" 
                    onerror="this.onerror=null;this.src='latest-book.jpg.png';"
                    alt="Letters Never Sent by Toufick Mondal" 
@@ -355,7 +388,7 @@
           </div>
           <div class="flex gap-3">
             <a href="https://www.amazon.com/Letters-Never-Sent-Spoken-Until-Delivered-ebook/dp/B0HV1M27M6" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg theme-bg text-xs font-semibold">Amazon ↗</a>
-            <button onclick="openExcerptModal()" class="flex-1 text-center py-2.5 rounded-lg glass text-[#f6f1eb] text-xs font-medium hover:bg-white/10 transition">Look Inside</button>
+            <button onclick="openExcerptModal()" class="flex-1 text-center py-2.5 rounded-lg border theme-border text-[#f6f1eb] text-xs font-medium theme-hover transition">Look Inside</button>
           </div>
         </div>
 
