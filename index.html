@@ -41,7 +41,7 @@
     }
     @keyframes floatBook {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+      50% { transform: translateY(-12px); }
     }
     @keyframes slowZoom {
       0% { transform: scale(1); }
@@ -174,11 +174,13 @@
         </div>
       </div>
 
-      <!-- Right Column: Floating Book Cover Image -->
+      <!-- Right Column: Borderless Transparent Floating Book Cover -->
       <div class="animate-hero-4 md:col-span-5 flex justify-center md:justify-end">
-        <a href="https://www.amazon.com/Letters-Never-Sent-Spoken-Until-Delivered-ebook/dp/B0HV1M27M6" target="_blank" rel="noopener noreferrer" class="group block animate-float">
-          <div class="w-60 sm:w-72 rounded-lg overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.85)] border border-white/15 group-hover:border-amber-400/50 transition duration-500">
-            <img src="latest-book.jpg.png" alt="Letters Never Sent by Toufick Mondal" class="w-full h-auto object-cover group-hover:scale-105 transition duration-700" />
+        <a href="https://www.amazon.com/Letters-Never-Sent-Spoken-Until-Delivered-ebook/dp/B0HV1M27M6" target="_blank" rel="noopener noreferrer" class="group block animate-float bg-transparent">
+          <div class="w-64 sm:w-80 bg-transparent">
+            <img src="latest-book.jpg.png" 
+                 alt="Letters Never Sent by Toufick Mondal" 
+                 class="w-full h-auto object-contain bg-transparent drop-shadow-[0_28px_35px_rgba(0,0,0,0.85)] group-hover:scale-105 group-hover:drop-shadow-[0_32px_40px_rgba(245,158,11,0.22)] transition duration-700" />
           </div>
         </a>
       </div>
