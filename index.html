@@ -127,55 +127,132 @@
     }
 
     /* Transparent Floating Book Card without border and with hover shadow */
-    @keyframes floatBook {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
-    }
+<style>
+  :root {
+    --bg-solid: #E4EEEA;
+    --surface-mist: #A9CDB8;
+    --accent-rgb: 62, 142, 126;
+    --accent-hex: #3E8E7E;
+    --accent-light: #2E6D61;
+    --text-primary: #123B36;
+    --text-muted: #2B5952;
+  }
 
-    .floating-book-card {
-      background: transparent !important;
-      border: none !important;
-      animation: floatBook 4.5s ease-in-out infinite;
-      transition: box-shadow 0.35s ease, transform 0.35s ease;
-      position: relative;
-    }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-solid);
+    background-image:
+      radial-gradient(circle at 82% 18%, rgba(var(--accent-rgb), 0.14), transparent 48%),
+      radial-gradient(circle at 12% 72%, rgba(var(--accent-rgb), 0.08), transparent 52%);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.4s ease;
+  }
 
-    .floating-book-card:hover {
-      box-shadow: 0 20px 40px -15px rgba(var(--accent-rgb), 0.15);
-      animation-play-state: paused;
-    }
+  h1, h2, h3, .serif {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text-primary);
+  }
 
-    .floating-book-card:active {
-      transform: scale(0.97) !important;
-      box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.25) !important;
-    }
+  .glass {
+    background: rgba(169, 205, 184, 0.35);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 4px 16px -2px rgba(18, 59, 54, 0.06);
+  }
 
-    /* Staggered floating timing so books don't move identically */
-    .book-card:nth-child(2) { animation-delay: 0.7s; }
-    .book-card:nth-child(3) { animation-delay: 1.4s; }
-    .book-card:nth-child(4) { animation-delay: 0.4s; }
-    .book-card:nth-child(5) { animation-delay: 1.1s; }
+  .nav-glass {
+    background: rgba(228, 238, 234, 0.88);
+    backdrop-filter: blur(14px);
+  }
 
-    /* Scroll Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .section-mist {
+    background-color: rgba(169, 205, 184, 0.28);
+  }
 
-    /* Card Lift Effect for Gallery Sections */
-    .card-hover {
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-    }
-    .card-hover:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
-    }
-  </style>
+  /* Theme Utility Classes */
+  .theme-text { color: var(--accent-hex) !important; }
+  .theme-text-light { color: var(--accent-hex) !important; }
+  .theme-bg {
+    background-color: var(--accent-hex) !important;
+    color: #E4EEEA !important;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  }
+  .theme-bg:hover {
+    background-color: var(--text-primary) !important;
+    box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.25);
+  }
+  .theme-hover:hover { color: var(--accent-hex) !important; }
+  .text-muted, .text-gray-400 { color: var(--text-muted) !important; }
+
+  /* Filter Button Active State */
+  .filter-btn.active-filter {
+    background-color: var(--accent-hex);
+    color: #E4EEEA;
+    border-color: var(--accent-hex);
+    font-weight: 600;
+  }
+
+  /* Accordion Smooth Transitions */
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .accordion-item.open .accordion-icon {
+    transform: rotate(45deg);
+  }
+
+  /* Transparent Floating Book Card without border and with hover shadow */
+  @keyframes floatBook {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .floating-book-card {
+    background: transparent !important;
+    border: none !important;
+    animation: floatBook 4.5s ease-in-out infinite;
+    transition: box-shadow 0.35s ease, transform 0.35s ease;
+    position: relative;
+  }
+
+  .floating-book-card:hover {
+    box-shadow: 0 20px 40px -15px rgba(var(--accent-rgb), 0.22);
+    animation-play-state: paused;
+  }
+
+  .floating-book-card:active {
+    transform: scale(0.97) !important;
+    box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.32) !important;
+  }
+
+  /* Staggered floating timing so books don't move identically */
+  .book-card:nth-child(2) { animation-delay: 0.7s; }
+  .book-card:nth-child(3) { animation-delay: 1.4s; }
+  .book-card:nth-child(4) { animation-delay: 0.4s; }
+  .book-card:nth-child(5) { animation-delay: 1.1s; }
+
+  /* Scroll Reveal Animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Card Lift Effect for Gallery Sections */
+  .card-hover {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -15px rgba(18, 59, 54, 0.15);
+  }
+</style>
+
 </head>
 <body class="antialiased">
 
