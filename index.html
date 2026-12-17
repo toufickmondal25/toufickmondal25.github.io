@@ -1,453 +1,907 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Toufick Mondal | Author &amp; Creative Portfolio</title>
-  <style>
-    /* Reset & Base Styles */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Primary SEO Meta Tags -->
+  <title>Toufick Mondal | Author, Street Photographer &amp; Music Distributor</title>
+  <meta name="title" content="Toufick Mondal | Author, Street Photographer & Music Distributor" />
+  <meta name="description" content="Official portfolio of Toufick Mondal (T. Mondal) — independent author of self-help and fiction books, street photographer (@Lensbytoufick), and music distributor from West Bengal, India." />
+  <meta name="keywords" content="Toufick Mondal, T. Mondal, Letters Never Sent, Heal First Love Later, Where Broken Roads Meet, Lensbytoufick, Kolkata Street Photography, Indian Author" />
+  <meta name="author" content="Toufick Mondal" />
 
-    html {
-      scroll-behavior: smooth;
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://toufickmondal25.github.io/" />
+  <meta property="og:title" content="Toufick Mondal | Author & Photographer" />
+  <meta property="og:description" content="Words That Heal, Frames That Speak. Explore books by T. Mondal and licensed street photography from Bengal." />
+  <meta property="og:image" content="https://toufickmondal25.github.io/hero.jpg.png" />
+
+  <!-- Custom Espresso, Cream & Terracotta Monogram Favicon (TM) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2324201E'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23C67D63' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='26' fill='%23F6F1EB'%3ETM%3C/text%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Screenshot-Matched Warm Espresso, Cream & Terracotta Theme */
+      --dark-bg: #24201E;
+      --dark-surface: #2F2A27;
+      --cream-bg: #F6F1EB;
+      --cream-card: #FDFBF9;
+      --terracotta: #C67D63;
+      --terracotta-hover: #B56A50;
+      --warm-sand: #D8C3B0;
+      --text-light: #FFFFFF;
+      --text-dark: #24201E;
+      --text-muted-dark: #CEC4BC;
+      --text-muted-light: #635852;
     }
 
     body {
-      background-color: #241c18; /* Lighter warm coffee-dark theme */
-      color: #f5ebe0;
-      line-height: 1.6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--dark-bg);
+      color: var(--text-light);
+      overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
     }
 
-    /* Navigation Bar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: rgba(28, 21, 18, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(176, 137, 104, 0.15);
+    /* Navbar Glass */
+    .nav-glass {
+      background: rgba(36, 32, 30, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(216, 195, 176, 0.14);
     }
 
-    .nav-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 18px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* Section Themes */
+    .section-dark {
+      background-color: var(--dark-bg);
+      color: var(--text-light);
     }
 
-    .nav-brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #e6ccb2;
-      letter-spacing: 0.5px;
+    .section-cream {
+      background-color: var(--cream-bg);
+      color: var(--text-dark);
     }
 
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      align-items: center;
+    /* Theme Buttons & Links */
+    .btn-terracotta {
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .btn-terracotta:hover {
+      background-color: var(--terracotta-hover);
+      box-shadow: 0 10px 25px rgba(198, 125, 99, 0.3);
     }
 
-    .nav-links a {
-      color: #ddb892;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
+    .btn-sand {
+      background-color: var(--warm-sand);
+      color: var(--text-dark);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .btn-sand:hover {
+      background-color: #E5D4C3;
     }
 
-    .nav-links a:hover {
-      color: #f5ebe0;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 90px 24px 70px;
-      text-align: center;
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #b08968;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: 2.8rem;
-      color: #f5ebe0;
-      margin-bottom: 16px;
-      line-height: 1.2;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: #ddb892;
-      margin-bottom: 32px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* Buttons */
-    .btn-primary,
-    .btn-paypal,
-    .btn-secondary {
-      display: inline-block;
-      text-align: center;
-      padding: 11px 20px;
-      border-radius: 6px;
-      font-size: 0.92rem;
+    /* Filter Button Active State */
+    .filter-btn.active-filter {
+      background-color: var(--warm-sand);
+      color: var(--text-dark);
+      border-color: var(--warm-sand);
       font-weight: 600;
-      cursor: pointer;
-      border: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .btn-primary {
-      background-color: #b08968;
-      color: #1a1412;
+    /* Accordion Smooth Transitions */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
     }
 
-    .btn-paypal {
-      background-color: #ddb892;
-      color: #1a1412;
+    /* Transparent Floating Book Card (Borderless + Floating + Hover Shadow) */
+    @keyframes floatBook {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
 
-    .btn-secondary {
-      background-color: #3d312a;
-      color: #f5ebe0;
+    .floating-book-card {
+      background: transparent !important;
+      border: none !important;
+      animation: floatBook 4.5s ease-in-out infinite;
+      transition: box-shadow 0.35s ease, transform 0.35s ease;
+      position: relative;
     }
 
-    .btn-primary:hover,
-    .btn-paypal:hover,
-    .btn-secondary:hover {
-      opacity: 0.88;
-      transform: translateY(-1px);
+    .floating-book-card:hover {
+      box-shadow: 0 22px 45px -15px rgba(216, 195, 176, 0.16);
+      animation-play-state: paused;
     }
 
-    /* Sections Shared */
-    .section {
-      padding: 70px 24px;
-      max-width: 1100px;
-      margin: 0 auto;
+    .floating-book-card:active {
+      transform: scale(0.97) !important;
+      box-shadow: 0 0 40px rgba(198, 125, 99, 0.45) !important;
     }
 
-    .section-header {
-      text-align: center;
-      margin-bottom: 45px;
+    /* Staggered floating timing */
+    .book-card:nth-child(2) { animation-delay: 0.7s; }
+    .book-card:nth-child(3) { animation-delay: 1.4s; }
+    .book-card:nth-child(4) { animation-delay: 0.4s; }
+    .book-card:nth-child(5) { animation-delay: 1.1s; }
+
+    /* Wisdom Quote Cards (Screenshot Style) */
+    .wisdom-card-light {
+      background-color: var(--cream-card);
+      color: var(--text-dark);
+      box-shadow: 0 12px 30px -10px rgba(36, 32, 30, 0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .wisdom-card-light:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px -12px rgba(36, 32, 30, 0.14);
     }
 
-    .section-header h2 {
-      font-size: 2rem;
-      color: #e6ccb2;
-      margin-bottom: 10px;
+    .wisdom-card-terracotta {
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+      box-shadow: 0 16px 36px -10px rgba(198, 125, 99, 0.38);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .wisdom-card-terracotta:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 42px -12px rgba(198, 125, 99, 0.48);
     }
 
-    .section-header p {
-      color: #b08968;
-      font-size: 1rem;
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    /* Store Grid & Borderless Book Cards */
-    .store-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 28px;
-      justify-items: center;
+    /* Card Lift Effect */
+    .card-hover {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
     }
-
-    .store-card {
-      background-color: #2f2520; /* Clean card without borders */
-      padding: 20px;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 330px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease;
-    }
-
-    .store-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .store-img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      background-color: #3d312a;
-    }
-
-    .store-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-      color: #f5ebe0;
-    }
-
-    .store-desc {
-      font-size: 0.9rem;
-      color: #ddb892;
-      margin-bottom: 16px;
-      line-height: 1.45;
-    }
-
-    .store-price {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #e6ccb2;
-      margin-bottom: 16px;
-    }
-
-    .usd-price {
-      font-size: 0.95rem;
-      font-weight: normal;
-      color: #b08968;
-    }
-
-    .store-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .btn-row > a {
-      flex: 1;
-      padding: 10px 12px;
-    }
-
-    .store-trust-note {
-      text-align: center;
-      margin-top: 40px;
-      font-size: 0.88rem;
-      color: #b08968;
-    }
-
-    .store-trust-note a {
-      color: #e6ccb2;
-      text-decoration: underline;
-    }
-
-    /* Portfolio / Photography Strip */
-    .portfolio-box {
-      background-color: #2f2520;
-      border-radius: 12px;
-      padding: 40px 24px;
-      text-align: center;
-    }
-
-    .portfolio-box p {
-      color: #ddb892;
-      max-width: 600px;
-      margin: 0 auto 24px;
-    }
-
-    .social-links {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* Contact Section */
-    .contact-section {
-      text-align: center;
-      padding: 70px 24px;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .contact-section h2 {
-      font-size: 1.9rem;
-      color: #e6ccb2;
-      margin-bottom: 12px;
-    }
-
-    .contact-section p {
-      color: #ddb892;
-      margin-bottom: 24px;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 26px 20px;
-      font-size: 0.85rem;
-      color: #b08968;
-      background-color: #1c1512;
-      border-top: 1px solid rgba(176, 137, 104, 0.12);
-    }
-
-    /* Mobile Adjustments */
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 2.1rem;
-      }
-      .nav-container {
-        flex-direction: column;
-        gap: 12px;
-      }
-      .nav-links {
-        gap: 18px;
-      }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.45);
     }
   </style>
 </head>
-<body>
+<body class="antialiased">
 
-  <!-- Navigation Bar (No About / FAQ) -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="#" class="nav-brand">Toufick Mondal</a>
-      <div class="nav-links">
-        <a href="#store">Store</a>
-        <a href="#photography">Photography</a>
-        <a href="#contact">Contact</a>
+  <!-- Navbar (About & FAQ removed) -->
+  <nav class="fixed top-0 w-full z-50 nav-glass transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="serif text-2xl font-bold tracking-wider text-white hover:text-[#D8C3B0] transition">TOUFICK MONDAL</a>
+      
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-7 text-sm text-[#E5DCD5]">
+        <a href="#books" class="hover:text-[#D8C3B0] transition">Books</a>
+        <a href="#wisdom" class="hover:text-[#D8C3B0] transition">Wisdom</a>
+        <a href="#photography" class="hover:text-[#D8C3B0] transition">Shutterstock</a>
+        <a href="#behance" class="hover:text-[#D8C3B0] transition">Behance</a>
+        <a href="#contact" class="hover:text-[#D8C3B0] transition">Contact</a>
+      </div>
+
+      <!-- Right Controls: Warm Sand Amazon Store Button + Mobile Hamburger -->
+      <div class="flex items-center gap-3">
+        <a href="https://www.amazon.com/stores/author/B0HCDKXTT9/allbooks" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block px-4 py-2 text-xs font-semibold uppercase tracking-wider btn-sand rounded-md">
+          Amazon Store
+        </a>
+
+        <!-- Mobile Hamburger Icon -->
+        <button id="menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2 rounded-lg border border-white/25 text-white hover:text-[#D8C3B0] transition">
+          <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden backdrop-blur-xl border-t border-white/10 px-6 py-6 space-y-4 bg-[#24201E]/95">
+      <a href="#books" class="mobile-link block text-base text-white hover:text-[#D8C3B0] py-1">Books</a>
+      <a href="#wisdom" class="mobile-link block text-base text-white hover:text-[#D8C3B0] py-1">Wisdom from the Pages</a>
+      <a href="#photography" class="mobile-link block text-base text-white hover:text-[#D8C3B0] py-1">Shutterstock Portfolio</a>
+      <a href="#behance" class="mobile-link block text-base text-white hover:text-[#D8C3B0] py-1">Behance Gallery</a>
+      <a href="#contact" class="mobile-link block text-base text-white hover:text-[#D8C3B0] py-1">Reader Club &amp; Contact</a>
+      <div class="pt-3 border-t border-white/10">
+        <a href="https://www.amazon.com/stores/author/B0HCDKXTT9/allbooks" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-3 btn-sand text-xs font-bold uppercase tracking-wider rounded-lg">
+          Visit Amazon Author Store ↗
+        </a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header class="hero">
-    <span class="hero-tag">Author &bull; Music Publishing &bull; Photography</span>
-    <h1>Toufick Mondal</h1>
-    <p>Writing self-help and fiction books focused on emotional maturity, clarity, and focus. Explore digital e-books, signed copies, and visual stories.</p>
-    <div class="hero-actions">
-      <a href="#store" class="btn-primary">Browse Books &amp; Store</a>
-      <a href="#contact" class="btn-secondary">Get in Touch</a>
+  <!-- Hero Section (Dark Espresso Theme) -->
+  <header class="relative min-h-screen flex items-center pt-28 pb-16 px-6 md:px-14 overflow-hidden section-dark">
+    <div class="absolute inset-0" style="background: radial-gradient(circle at 80% 25%, rgba(198, 125, 99, 0.14), transparent 52%);"></div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full grid md:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Column: Title, Book Description & CTA -->
+      <div class="md:col-span-7 text-left">
+        <p class="text-[#D8C3B0] text-xs uppercase tracking-[0.25em] mb-3 font-semibold">
+          Latest Release • Toufick Mondal
+        </p>
+
+        <h1 class="text-5xl sm:text-6xl md:text-7xl font-semibold text-white leading-[1.02] tracking-tight mb-8">
+          Letters Never <br /> Sent
+        </h1>
+
+        <!-- Book Description Paragraph -->
+        <p class="serif text-xl sm:text-2xl text-[#EFE8E2] leading-relaxed font-normal mb-8">
+          <span class="italic text-[#D8C3B0] block mb-2">Some words were never meant to be spoken—until fate delivered them.</span>
+          Three years after walking away, Rayan hides his unspoken regrets inside unsent letters tucked into old Kolkata books—until one rainy afternoon on College Street puts them straight into Anwesha’s hands.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://www.amazon.com/Letters-Never-Sent-Spoken-Until-Delivered-ebook/dp/B0HV1M27M6" target="_blank" rel="noopener noreferrer" 
+             class="inline-flex items-center gap-2.5 px-7 py-3.5 btn-terracotta text-xs font-bold uppercase tracking-[0.18em] rounded-md shadow-lg hover:-translate-y-0.5">
+            <span>Read on Amazon</span>
+            <span>↗</span>
+          </a>
+
+          <button onclick="openExcerptModal()" 
+             class="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-white text-[#24201E] text-xs font-semibold uppercase tracking-[0.15em] hover:bg-[#F6F1EB] transition duration-300 shadow-md">
+            <span>Read Free Excerpt</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Transparent Borderless Floating Book Cover -->
+      <div class="md:col-span-5 flex justify-center md:justify-end">
+        <a href="https://www.amazon.com/Letters-Never-Sent-Spoken-Until-Delivered-ebook/dp/B0HV1M27M6" target="_blank" rel="noopener noreferrer" class="group block bg-transparent">
+          <div class="w-64 sm:w-80 bg-transparent rounded-2xl overflow-hidden floating-book-card p-2">
+            <img id="featured-book-img" 
+                 src="latest-book.jpg.png" 
+                 alt="Letters Never Sent by Toufick Mondal" 
+                 class="w-full h-auto object-contain bg-transparent rounded-xl drop-shadow-[0_24px_32px_rgba(0,0,0,0.65)] group-hover:scale-105 transition duration-700" />
+          </div>
+        </a>
+      </div>
+
     </div>
   </header>
 
-  <!-- Store Section -->
-  <section id="store" class="section">
-    <div class="section-header">
-      <h2>Books &amp; Store</h2>
-      <p>Digital e-books, signed editions, aur Amazon links.</p>
-    </div>
+  <!-- Books Section (Dark Espresso Theme + Sand Filter Pills) -->
+  <section id="books" class="py-20 px-6 section-dark border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-8 reveal">
+        <h2 class="text-4xl font-bold text-white">The Bookshelf</h2>
+        <p class="text-[#CEC4BC] text-sm mt-2">Explore all titles on <a href="https://www.amazon.com/stores/author/B0HCDKXTT9/allbooks" target="_blank" rel="noopener noreferrer" class="text-[#D8C3B0] font-medium">Amazon Author Central ↗</a></p>
+      </div>
 
-    <div class="store-grid">
-      <!-- Book 1 -->
-      <div class="store-card">
-        <div>
-          <img src="book-cover-1.jpg" alt="Heal First, Love Later Cover" class="store-img">
-          <h3>Heal First, Love Later</h3>
-          <p class="store-desc">The Art of Emotional Maturity. Available as a digital e-book (PDF) delivered via email.</p>
+      <!-- Genre Filter Tabs (Screenshot Style) -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+        <button onclick="filterBooks('all', this)" class="filter-btn active-filter px-5 py-2 rounded-full border border-white/25 text-xs uppercase tracking-wider text-white transition">
+          All Books (5)
+        </button>
+        <button onclick="filterBooks('self-help', this)" class="filter-btn px-5 py-2 rounded-full border border-white/25 text-xs uppercase tracking-wider text-white hover:border-[#D8C3B0] transition">
+          Self-Help (3)
+        </button>
+        <button onclick="filterBooks('fiction', this)" class="filter-btn px-5 py-2 rounded-full border border-white/25 text-xs uppercase tracking-wider text-white hover:border-[#D8C3B0] transition">
+          Fiction (2)
+        </button>
+      </div>
+
+      <div id="books-grid" class="grid sm:grid-cols-2 md:grid-cols-3 gap-7">
+        
+        <!-- Book 1: Heal First, Love Later -->
+        <div data-category="self-help" class="book-card floating-book-card rounded-2xl p-5 flex flex-col justify-between group reveal">
+          <div>
+            <a href="https://www.amazon.com/Heal-First-Love-Later-Emotional-ebook/dp/B0HBV9RCMN" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-transparent aspect-[2/3]">
+              <img src="Heal First, Love Later.jpg" 
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80';"
+                   alt="Heal First, Love Later by Toufick Mondal" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </a>
+            <span class="text-xs text-[#D8C3B0] font-medium">Self-Help • 2026</span>
+            <h3 class="text-2xl font-bold text-white leading-tight mt-1 mb-2">Heal First, Love Later</h3>
+            <p class="text-[#CEC4BC] text-sm mb-6">The Art of Emotional Maturity — building inner stability and healthy relationships.</p>
+          </div>
+          <div class="flex gap-3">
+            <a href="https://www.amazon.com/Heal-First-Love-Later-Emotional-ebook/dp/B0HBV9RCMN" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg btn-terracotta text-xs font-semibold">Amazon ↗</a>
+            <a href="https://books2read.com/u/bz05yD" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg bg-white text-[#24201E] text-xs font-semibold hover:bg-[#F6F1EB] transition">All Stores ↗</a>
+          </div>
         </div>
+
+        <!-- Book 2: The Reset Button -->
+        <div data-category="self-help" class="book-card floating-book-card rounded-2xl p-5 flex flex-col justify-between group reveal">
+          <div>
+            <a href="https://www.amazon.com/Reset-Button-Rebuild-Your-Inside-ebook/dp/B0F4DR45WL" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-transparent aspect-[2/3]">
+              <img src="The Reset Button.jpg" 
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80';"
+                   alt="The Reset Button by Toufick Mondal" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </a>
+            <span class="text-xs text-[#D8C3B0] font-medium">Self-Help • 2025</span>
+            <h3 class="text-2xl font-bold text-white leading-tight mt-1 mb-2">The Reset Button</h3>
+            <p class="text-[#CEC4BC] text-sm mb-6">Rebuild your life from the inside — practical strategies for breaking free from burnout.</p>
+          </div>
+          <div class="flex gap-3">
+            <a href="https://www.amazon.com/Reset-Button-Rebuild-Your-Inside-ebook/dp/B0F4DR45WL" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg btn-terracotta text-xs font-semibold">Amazon ↗</a>
+            <a href="https://books2read.com/theresetbutton" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg bg-white text-[#24201E] text-xs font-semibold hover:bg-[#F6F1EB] transition">All Stores ↗</a>
+          </div>
+        </div>
+
+        <!-- Book 3: Your Focus Your Future -->
+        <div data-category="self-help" class="book-card floating-book-card rounded-2xl p-5 flex flex-col justify-between group reveal">
+          <div>
+            <a href="https://www.amazon.com/Your-Focus-your-Future-Attention-ebook/dp/B0F4C4DND9" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-transparent aspect-[2/3]">
+              <img src="Your Focus Your Future.png" 
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=600&q=80';"
+                   alt="Your Focus Your Future by Toufick Mondal" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </a>
+            <span class="text-xs text-[#D8C3B0] font-medium">Self-Help • 2025</span>
+            <h3 class="text-2xl font-bold text-white leading-tight mt-1 mb-2">Your Focus Your Future</h3>
+            <p class="text-[#CEC4BC] text-sm mb-6">Master attention in a distracted world to shape long-term growth and resilience.</p>
+          </div>
+          <div class="flex gap-3">
+            <a href="https://www.amazon.com/Your-Focus-your-Future-Attention-ebook/dp/B0F4C4DND9" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg btn-terracotta text-xs font-semibold">Amazon ↗</a>
+            <a href="https://books2read.com/your-focus-your-future" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg bg-white text-[#24201E] text-xs font-semibold hover:bg-[#F6F1EB] transition">All Stores ↗</a>
+          </div>
+        </div>
+
+        <!-- Book 4: Where Broken Roads Meet -->
+        <div data-category="fiction" class="book-card floating-book-card rounded-2xl p-5 flex flex-col justify-between group reveal">
+          <div>
+            <a href="https://www.amazon.com/Where-Broken-Roads-Toufick-Mondal-ebook/dp/B0GX2ZH8KY" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-transparent aspect-[2/3]">
+              <img src="Where Broken Roads Meet.png" 
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80';"
+                   alt="Where Broken Roads Meet by Toufick Mondal" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </a>
+            <span class="text-xs text-[#D8C3B0] font-medium">Fiction • 2026</span>
+            <h3 class="text-2xl font-bold text-white leading-tight mt-1 mb-2">Where Broken Roads Meet</h3>
+            <p class="text-[#CEC4BC] text-sm mb-6">An evocative story of crossing paths, unspoken histories, and starting over.</p>
+          </div>
+          <div class="flex gap-3">
+            <a href="https://www.amazon.com/Where-Broken-Roads-Toufick-Mondal-ebook/dp/B0GX2ZH8KY" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg btn-terracotta text-xs font-semibold">Amazon ↗</a>
+            <a href="https://books2read.com/u/zpDB12" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg bg-white text-[#24201E] text-xs font-semibold hover:bg-[#F6F1EB] transition">All Stores ↗</a>
+          </div>
+        </div>
+
+        <!-- Book 5: Letters Never Sent -->
+        <div data-category="fiction" class="book-card floating-book-card rounded-2xl p-5 flex flex-col justify-between group reveal">
+          <div>
+            <a href="https://www.amazon.com/Letters-Never-Sent-Spoken-Until-Delivered-ebook/dp/B0HV1M27M6" target="_blank" rel="noopener noreferrer" class="block mb-4 overflow-hidden rounded-xl bg-transparent aspect-[2/3]">
+              <img src="Letters Never Sent.png" 
+                   onerror="this.onerror=null;this.src='latest-book.jpg.png';"
+                   alt="Letters Never Sent by Toufick Mondal" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </a>
+            <span class="text-xs text-[#D8C3B0] font-medium">Fiction • 2026</span>
+            <h3 class="text-2xl font-bold text-white leading-tight mt-1 mb-2">Letters Never Sent</h3>
+            <p class="text-[#CEC4BC] text-sm mb-6">Spoken until delivered — a moving narrative built around words left unsaid.</p>
+          </div>
+          <div class="flex gap-3">
+            <a href="https://www.amazon.com/Letters-Never-Sent-Spoken-Until-Delivered-ebook/dp/B0HV1M27M6" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg btn-terracotta text-xs font-semibold">Amazon ↗</a>
+            <button onclick="openExcerptModal()" class="flex-1 text-center py-2.5 rounded-lg bg-white text-[#24201E] text-xs font-semibold hover:bg-[#F6F1EB] transition">Look Inside</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Wisdom from the Pages (Screenshot-Matched Warm Cream Section + 3 Quote Cards + Arrows) -->
+  <section id="wisdom" class="py-24 px-6 section-cream border-t border-[#E5DDD4]">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <h2 class="text-4xl sm:text-5xl font-semibold text-[#24201E]">Wisdom from the Pages</h2>
+      </div>
+
+      <!-- Carousel Wrapper with Left & Right Navigation Buttons -->
+      <div class="relative flex items-center gap-3 sm:gap-6 reveal">
+        
+        <!-- Left Arrow Button -->
+        <button onclick="rotateWisdom(-1)" aria-label="Previous Quote"
+                class="flex-shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#E2D9D0] text-[#635852] hover:text-[#24201E] hover:border-[#C67D63] shadow-sm flex items-center justify-center transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <!-- 3-Column Quote Cards Container -->
+        <div id="wisdom-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+          <!-- Cards populated and rotated cleanly via JS -->
+        </div>
+
+        <!-- Right Arrow Button -->
+        <button onclick="rotateWisdom(1)" aria-label="Next Quote"
+                class="flex-shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#E2D9D0] text-[#635852] hover:text-[#24201E] hover:border-[#C67D63] shadow-sm flex items-center justify-center transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section (Warm Cream Theme) -->
+  <section id="about" class="py-20 px-6 section-cream border-t border-[#E5DDD4]">
+    <div class="max-w-4xl mx-auto text-center space-y-6 reveal">
+      <span class="text-[#C67D63] text-xs uppercase tracking-[0.25em] font-semibold">Behind The Lens &amp; Pen</span>
+      <h2 class="text-4xl font-bold text-[#24201E]">Hello, I'm Toufick Mondal.</h2>
+      <p class="text-[#635852] leading-relaxed">
+        Based in West Bengal, India, I am an independent author, mobile street photographer, and music distributor. Whether writing self-help books on emotional maturity and focus, crafting fiction, or documenting mornings along the Hooghly River, my work revolves around finding meaning in everyday moments.
+      </p>
+    </div>
+  </section>
+
+  <!-- Shutterstock Photography Section (Dark Espresso Theme + White Photo Frames) -->
+  <section id="photography" class="py-20 px-6 section-dark border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end mb-10 gap-4 reveal">
         <div>
-          <div class="store-price">₹199 <span class="usd-price">/ $4.99</span></div>
-          <div class="store-buttons">
-            <a href="YOUR_RAZORPAY_PAYMENT_LINK_1" target="_blank" class="btn-primary">Buy in India (UPI / Card)</a>
-            <div class="btn-row">
-              <a href="YOUR_PAYPAL_LINK_1" target="_blank" class="btn-paypal">PayPal ($)</a>
-              <a href="YOUR_AMAZON_LINK_1" target="_blank" class="btn-secondary">Amazon</a>
+          <span class="text-[#D8C3B0] text-xs uppercase tracking-[0.25em] font-semibold">© Licensed Visuals &amp; Stock Portfolio</span>
+          <h2 class="text-4xl font-bold text-white mt-1">Shutterstock Contributor</h2>
+        </div>
+        <div class="flex gap-5 text-sm">
+          <a href="https://www.shutterstock.com/g/Toufiq+Mondal?rid=488273349" target="_blank" rel="noopener noreferrer" class="text-[#D8C3B0] font-medium">Shutterstock Profile ↗</a>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Photo 1 -->
+        <a href="https://www.shutterstock.com/image-photo/close-surface-view-wet-steel-foot-2846494005" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden aspect-[4/5] block bg-white p-1.5 card-hover reveal">
+          <div class="w-full h-full rounded-xl overflow-hidden relative">
+            <img src="https://image.shutterstock.com/z/stock-photo-close-surface-view-of-wet-steel-foot-overbridge-floor-with-blurred-2846494005.jpg" 
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80';"
+                 alt="Close-up surface view of wet steel foot overbridge floor" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent flex flex-col justify-end p-5">
+              <p class="text-white text-sm font-medium mb-1">Wet Steel Foot Overbridge</p>
+              <span class="text-xs text-[#D8C3B0] uppercase tracking-wider font-medium">License on Shutterstock ↗</span>
             </div>
+          </div>
+        </a>
+
+        <!-- Photo 2 -->
+        <a href="https://www.shutterstock.com/image-photo/kolkata-west-bengal-india-september-18-2847033541" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden aspect-[4/5] block bg-white p-1.5 card-hover reveal">
+          <div class="w-full h-full rounded-xl overflow-hidden relative">
+            <img src="https://image.shutterstock.com/z/stock-photo-kolkata-west-bengal-india-september-cobblestone-pathway-2847033541.jpg" 
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1558431382-27e303142255?auto=format&fit=crop&w=800&q=80';"
+                 alt="Kolkata, West Bengal, India - Cobblestone pathway" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent flex flex-col justify-end p-5">
+              <p class="text-white text-sm font-medium mb-1">Kolkata Heritage Pathway</p>
+              <span class="text-xs text-[#D8C3B0] uppercase tracking-wider font-medium">License on Shutterstock ↗</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Photo 3 -->
+        <a href="https://www.shutterstock.com/image-photo/close-white-kash-phool-wild-sugarcane-2847017421" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden aspect-[4/5] block bg-white p-1.5 card-hover reveal">
+          <div class="w-full h-full rounded-xl overflow-hidden relative">
+            <img src="https://image.shutterstock.com/z/stock-photo-close-of-white-kash-phool-or-wild-sugarcane-grass-blooming-2847017421.jpg" 
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80';"
+                 alt="Close-up of white Kash phool or wild sugarcane grass blooming" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent flex flex-col justify-end p-5">
+              <p class="text-white text-sm font-medium mb-1">White Kash Phool in Bloom</p>
+              <span class="text-xs text-[#D8C3B0] uppercase tracking-wider font-medium">License on Shutterstock ↗</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Behance Editorial Gallery Section (Warm Cream Theme + White Cards) -->
+  <section id="behance" class="py-20 px-6 section-cream border-t border-[#E5DDD4]">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end mb-10 gap-4 reveal">
+        <div>
+          <span class="text-[#C67D63] text-xs uppercase tracking-[0.25em] font-semibold">Bē • Visual Storytelling &amp; Photo Essays</span>
+          <h2 class="text-4xl font-bold text-[#24201E] mt-1">Behance Gallery Showcase</h2>
+        </div>
+        <a href="https://www.behance.net/toufickmondal2" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-terracotta text-xs font-bold uppercase tracking-wider hover:-translate-y-0.5">
+          <span>All Behance Projects</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <!-- 4 Behance Embedded Projects Grid (2x2 Layout) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 justify-items-center">
+        <div class="w-full max-w-[404px] rounded-2xl overflow-hidden bg-white p-2 shadow-md border border-[#E5DDD4] card-hover reveal">
+          <iframe src="https://www.behance.net/embed/project/256058943?ilo0=1" height="316" width="100%" allowfullscreen lazyload frameborder="0" allow="clipboard-write" refererPolicy="strict-origin-when-cross-origin" class="rounded-xl"></iframe>
+        </div>
+
+        <div class="w-full max-w-[404px] rounded-2xl overflow-hidden bg-white p-2 shadow-md border border-[#E5DDD4] card-hover reveal">
+          <iframe src="https://www.behance.net/embed/project/256059569?ilo0=1" height="316" width="100%" allowfullscreen lazyload frameborder="0" allow="clipboard-write" refererPolicy="strict-origin-when-cross-origin" class="rounded-xl"></iframe>
+        </div>
+
+        <div class="w-full max-w-[404px] rounded-2xl overflow-hidden bg-white p-2 shadow-md border border-[#E5DDD4] card-hover reveal">
+          <iframe src="https://www.behance.net/embed/project/255980879?ilo0=1" height="316" width="100%" allowfullscreen lazyload frameborder="0" allow="clipboard-write" refererPolicy="strict-origin-when-cross-origin" class="rounded-xl"></iframe>
+        </div>
+
+        <div class="w-full max-w-[404px] rounded-2xl overflow-hidden bg-white p-2 shadow-md border border-[#E5DDD4] card-hover reveal">
+          <iframe src="https://www.behance.net/embed/project/255981669?ilo0=1" height="316" width="100%" allowfullscreen lazyload frameborder="0" allow="clipboard-write" refererPolicy="strict-origin-when-cross-origin" class="rounded-xl"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section (Dark Espresso Theme + White Cards) -->
+  <section id="faq" class="py-20 px-6 section-dark border-t border-white/10">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <span class="text-[#D8C3B0] text-xs uppercase tracking-[0.25em] font-semibold">Reader &amp; Licensing Info</span>
+        <h2 class="text-4xl font-bold text-white mt-2">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4 reveal">
+        <!-- FAQ 1 -->
+        <div class="accordion-item bg-white rounded-2xl overflow-hidden shadow-lg">
+          <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex justify-between items-center gap-4">
+            <span class="font-semibold text-[#24201E] text-base">Where can I buy your books outside Amazon?</span>
+            <span class="accordion-icon text-xl text-[#C67D63] transition-transform duration-300">+</span>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-5 pt-2 border-t border-gray-200 text-[#635852] text-sm leading-relaxed">
+              Every book on the shelf includes an <strong>All Stores ↗</strong> button powered by Books2Read, allowing you to read on Apple Books, Kobo, Barnes &amp; Noble, Smashwords, and other international platforms.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="accordion-item bg-white rounded-2xl overflow-hidden shadow-lg">
+          <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex justify-between items-center gap-4">
+            <span class="font-semibold text-[#24201E] text-base">How can I license your street photography for commercial use?</span>
+            <span class="accordion-icon text-xl text-[#C67D63] transition-transform duration-300">+</span>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-5 pt-2 border-t border-gray-200 text-[#635852] text-sm leading-relaxed">
+              You can directly license high-resolution photographs through my official Shutterstock Contributor portfolio, or send a custom licensing request using the contact form below.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="accordion-item bg-white rounded-2xl overflow-hidden shadow-lg">
+          <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex justify-between items-center gap-4">
+            <span class="font-semibold text-[#24201E] text-base">How do I get notified about upcoming book releases?</span>
+            <span class="accordion-icon text-xl text-[#C67D63] transition-transform duration-300">+</span>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-5 pt-2 border-t border-gray-200 text-[#635852] text-sm leading-relaxed">
+              Join the <strong>Reader Club &amp; Newsletter</strong> below with your email address to receive launch updates, free preview chapters, and exclusive behind-the-scenes notes.
+            </p>
           </div>
         </div>
       </div>
-
-      <!-- Book 2 -->
-      <div class="store-card">
-        <div>
-          <img src="book-cover-2.jpg" alt="Your Focus Your Future Cover" class="store-img">
-          <h3>Your Focus Your Future</h3>
-          <p class="store-desc">A practical guide to building discipline and protecting your focus. Signed copy &amp; digital edition.</p>
-        </div>
-        <div>
-          <div class="store-price">₹299 <span class="usd-price">/ $4.99</span></div>
-          <div class="store-buttons">
-            <a href="YOUR_RAZORPAY_PAYMENT_LINK_2" target="_blank" class="btn-primary">Buy Signed Copy</a>
-            <div class="btn-row">
-              <a href="mailto:YOUR_EMAIL@gmail.com?subject=Order%20Inquiry:%20Your%20Focus%20Your%20Future" class="btn-secondary">Email Order</a>
-              <a href="YOUR_AMAZON_LINK_2" target="_blank" class="btn-secondary">Amazon</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Book 3 -->
-      <div class="store-card">
-        <div>
-          <img src="book-cover-3.jpg" alt="The Reset Button Cover" class="store-img">
-          <h3>The Reset Button</h3>
-          <p class="store-desc">Step back, clear your mind, and restart stronger. Instant digital copy via email.</p>
-        </div>
-        <div>
-          <div class="store-price">₹149 <span class="usd-price">/ $3.99</span></div>
-          <div class="store-buttons">
-            <a href="YOUR_RAZORPAY_PAYMENT_LINK_3" target="_blank" class="btn-primary">Buy in India (UPI / Card)</a>
-            <div class="btn-row">
-              <a href="YOUR_PAYPAL_LINK_3" target="_blank" class="btn-paypal">PayPal ($)</a>
-              <a href="YOUR_AMAZON_LINK_3" target="_blank" class="btn-secondary">Amazon</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <p class="store-trust-note">
-      Secure payments via Razorpay (UPI, Cards, Net Banking) &amp; PayPal. Digital files are delivered via email.<br>
-      Order support: <a href="mailto:YOUR_EMAIL@gmail.com">YOUR_EMAIL@gmail.com</a>
-    </p>
-  </section>
-
-  <!-- Photography Section -->
-  <section id="photography" class="section">
-    <div class="portfolio-box">
-      <div class="section-header" style="margin-bottom: 16px;">
-        <h2>Photography &amp; Visuals</h2>
-      </div>
-      <p>Street, architectural, and botanical photography captured under <strong>Lensbytoufick</strong>.</p>
-      <div class="social-links">
-        <a href="https://instagram.com/Lensbytoufick" target="_blank" class="btn-secondary">Instagram</a>
-        <a href="https://pinterest.com/Lensbytoufick" target="_blank" class="btn-secondary">Pinterest</a>
-        <a href="https://www.shutterstock.com/g/ToufickMondal" target="_blank" class="btn-secondary">Shutterstock</a>
-        <a href="https://www.behance.net/" target="_blank" class="btn-secondary">Behance</a>
-      </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="contact-section">
-    <h2>Contact</h2>
-    <p>Questions about book orders, signed copies, or collaborations? Send an email directly.</p>
-    <a href="mailto:YOUR_EMAIL@gmail.com" class="btn-primary">Email Toufick Mondal</a>
+  <!-- Reader Club Newsletter & Direct Contact Section (Warm Cream Theme + White Cards) -->
+  <section id="contact" class="py-20 px-6 section-cream border-t border-[#E5DDD4]">
+    <div class="max-w-2xl mx-auto reveal space-y-12">
+      
+      <!-- Reader Club & Newsletter White Card -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 text-center shadow-md border border-[#E5DDD4]">
+        <span class="text-[#C67D63] text-xs uppercase tracking-[0.25em] font-semibold">Reader Club &amp; Newsletter</span>
+        <h3 class="text-3xl font-bold text-[#24201E] mt-2">Stay Connected With New Releases</h3>
+        <p class="text-[#635852] text-sm mt-2 mb-6">Receive occasional updates on upcoming books, free sample chapters, and visual stories from Bengal. No spam ever.</p>
+        
+        <form action="https://api.web3forms.com/submit" method="POST" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+          <input type="hidden" name="subject" value="New Reader Club Subscriber - Toufick Mondal" />
+          <input type="email" name="email" required placeholder="Enter your email address..." 
+                 class="flex-1 px-4 py-3 rounded-lg bg-[#FDFBF9] border border-[#D8CFC6] text-[#24201E] text-sm focus:outline-none focus:border-[#C67D63] transition" />
+          <button type="submit" class="px-6 py-3 rounded-lg btn-terracotta text-xs font-bold uppercase tracking-wider shadow-md">
+            Join Reader Club
+          </button>
+        </form>
+      </div>
+
+      <!-- Direct Message Form (White Card) -->
+      <div>
+        <div class="text-center mb-8">
+          <span class="text-[#C67D63] text-xs uppercase tracking-[0.25em] font-semibold">Direct Message</span>
+          <h2 class="text-4xl font-bold text-[#24201E] mt-2">Get In Touch</h2>
+          <p class="text-[#635852] text-sm mt-2">Have a question about a book, custom photo licensing, or creative collaboration? Send a direct note below.</p>
+        </div>
+
+        <form action="https://api.web3forms.com/submit" method="POST" class="bg-white rounded-2xl p-6 sm:p-8 space-y-5 shadow-md border border-[#E5DDD4]">
+          <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with your key from web3forms.com -->
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+          <input type="hidden" name="subject" value="New Portfolio Message for Toufick Mondal" />
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#635852] font-semibold mb-2">Your Name</label>
+              <input type="text" name="name" required placeholder="e.g. Ananya Sen" 
+                     class="w-full px-4 py-3 rounded-lg bg-[#FDFBF9] border border-[#D8CFC6] text-[#24201E] text-sm focus:outline-none focus:border-[#C67D63] transition" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#635852] font-semibold mb-2">Email Address</label>
+              <input type="email" name="email" required placeholder="you@example.com" 
+                     class="w-full px-4 py-3 rounded-lg bg-[#FDFBF9] border border-[#D8CFC6] text-[#24201E] text-sm focus:outline-none focus:border-[#C67D63] transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#635852] font-semibold mb-2">Topic</label>
+            <select name="topic" class="w-full px-4 py-3 rounded-lg bg-[#FDFBF9] border border-[#D8CFC6] text-[#24201E] text-sm focus:outline-none focus:border-[#C67D63] transition">
+              <option value="Reader Feedback / Book Inquiry">Reader Feedback / Book Inquiry</option>
+              <option value="Photography Licensing / Print">Photography Licensing / Print</option>
+              <option value="Music Distribution / Collaboration">Music Distribution / Collaboration</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#635852] font-semibold mb-2">Message</label>
+            <textarea name="message" rows="4" required placeholder="Write your message here..." 
+                      class="w-full px-4 py-3 rounded-lg bg-[#FDFBF9] border border-[#D8CFC6] text-[#24201E] text-sm focus:outline-none focus:border-[#C67D63] transition"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-lg btn-terracotta text-xs font-bold uppercase tracking-[0.18em] shadow-lg">
+            Send Direct Message ↗
+          </button>
+        </form>
+      </div>
+
+      <!-- Social Links Footer -->
+      <div class="pt-8 border-t border-[#E5DDD4] text-center">
+        <div class="flex flex-wrap justify-center gap-6 text-sm text-[#635852] mb-4">
+          <a href="https://www.amazon.com/stores/author/B0HCDKXTT9/allbooks" target="_blank" rel="noopener noreferrer" class="hover:text-[#C67D63] transition">Amazon Author</a>
+          <a href="https://www.behance.net/toufickmondal2" target="_blank" rel="noopener noreferrer" class="hover:text-[#C67D63] transition">Behance</a>
+          <a href="https://www.shutterstock.com/g/Toufiq+Mondal?rid=488273349" target="_blank" rel="noopener noreferrer" class="hover:text-[#C67D63] transition">Shutterstock</a>
+          <a href="https://toufickmondal25.myportfolio.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[#C67D63] transition">Adobe Portfolio</a>
+        </div>
+        <p class="text-xs text-[#8A7E77]">© 2026 Toufick Mondal. All rights reserved.</p>
+      </div>
+    </div>
   </section>
 
-  <!-- Footer -->
-  <footer>
-    &copy; 2026 Toufick Mondal. All rights reserved.
-  </footer>
+  <!-- Floating Back-to-Top Button -->
+  <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to Top"
+          class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full btn-terracotta shadow-xl flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:-translate-y-1">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Free Chapter / Excerpt Popup Modal (White Modal) -->
+  <div id="excerpt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div id="modal-box" class="rounded-2xl max-w-xl w-full p-6 sm:p-8 relative shadow-2xl bg-white text-[#24201E]">
+      <button onclick="closeExcerptModal()" aria-label="Close Preview" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-gray-300 text-[#635852] hover:text-[#24201E] flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <span class="text-[#C67D63] text-xs uppercase tracking-[0.25em] font-semibold">Free Chapter Preview</span>
+      <h3 class="text-3xl font-bold text-[#24201E] mt-1 mb-4">Letters Never Sent</h3>
+      
+      <div class="serif text-lg sm:text-xl text-[#3A302B] leading-relaxed space-y-4 max-h-[55vh] overflow-y-auto pr-2 border-y border-gray-200 py-4">
+        <p class="italic text-[#C67D63]">College Street, Kolkata — July</p>
+        <p>
+          Rain in Kolkata never arrives quietly; it announces itself against tin roofs, tramlines, and the yellowing pages of secondhand books stacked along College Street.
+        </p>
+        <p>
+          For three years, Rayan had kept every apology folded inside envelopes without addresses—slipping them between the chapters of old paperbacks he donated to the pavement stalls, hoping distance would finally quiet his memory.
+        </p>
+        <p>
+          He never imagined that on a Thursday afternoon, Anwesha would pick up a worn copy of Tagore from the very same stall—and find his handwriting waiting on page forty-two.
+        </p>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <a href="https://www.amazon.com/Letters-Never-Sent-Spoken-Until-Delivered-ebook/dp/B0HV1M27M6" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 rounded-lg btn-terracotta text-xs font-bold uppercase tracking-wider">
+          Continue Reading on Amazon ↗
+        </a>
+        <button onclick="closeExcerptModal()" class="px-6 py-3 rounded-lg border border-gray-300 text-[#24201E] text-xs font-semibold hover:bg-gray-100 transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: Wisdom Carousel, Filter, Accordion, Copy Quote, Back-to-Top, Excerpt Modal & Reveal -->
+  <script>
+    // 1. Wisdom Quotes Data & Carousel Renderer (Screenshot 3-Card Layout)
+    const wisdomQuotes = [
+      {
+        quote: "You cannot pour peace into another heart from a vessel still cracked by yesterday’s storms.",
+        book: "Heal First, Love Later"
+      },
+      {
+        quote: "Where your quiet attention rests every morning decides the architecture of your next five years.",
+        book: "Your Focus Your Future"
+      },
+      {
+        quote: "Silence never erases a story; it only waits for the right rain to bring every hidden word back to the surface.",
+        book: "Letters Never Sent"
+      },
+      {
+        quote: "Healing is never about forgetting the past; it is about making sure yesterday no longer writes tomorrow.",
+        book: "The Reset Button"
+      }
+    ];
+
+    let wisdomIndex = 0;
+
+    function renderWisdomCards() {
+      const grid = document.getElementById('wisdom-cards-grid');
+      if (!grid) return;
+
+      const total = wisdomQuotes.length;
+      const visibleItems = [
+        wisdomQuotes[wisdomIndex % total],
+        wisdomQuotes[(wisdomIndex + 1) % total],
+        wisdomQuotes[(wisdomIndex + 2) % total]
+      ];
+
+      grid.innerHTML = visibleItems.map((item, idx) => {
+        const isCenter = idx === 1;
+        const cardClass = isCenter ? 'wisdom-card-terracotta' : 'wisdom-card-light';
+        const openQuoteColor = isCenter ? 'text-white/45' : 'text-[#D8C3B0]';
+        const closeQuoteColor = isCenter ? 'text-white/45' : 'text-[#E3D4C8]';
+        const textColor = isCenter ? 'text-white' : 'text-[#24201E]';
+        const subTextColor = isCenter ? 'text-white/85' : 'text-[#8C7D74]';
+        const btnClass = isCenter
+          ? 'border border-white/35 text-white hover:bg-white/15'
+          : 'border border-[#E2D9D0] text-[#635852] hover:text-[#24201E] hover:border-[#C67D63]';
+
+        const escapedQuote = item.quote.replace(/'/g, "\\'");
+
+        return `
+          <div class="${cardClass} rounded-2xl p-7 sm:p-8 flex flex-col justify-between relative min-h-[270px]">
+            <!-- Top-left Opening Quote Mark -->
+            <div class="serif text-6xl leading-none font-bold ${openQuoteColor} select-none mb-1">“</div>
+
+            <!-- Quote Text -->
+            <p class="serif italic text-xl sm:text-2xl ${textColor} leading-snug text-center px-2 my-2">
+              “${item.quote}”
+            </p>
+
+            <!-- Attribution & Copy Button -->
+            <div class="mt-5 pt-3 flex flex-col items-center gap-3 relative z-10">
+              <span class="text-xs uppercase tracking-widest font-medium ${subTextColor}">— ${item.book}</span>
+              <button onclick="copyQuote('“${escapedQuote}” — Toufick Mondal (${item.book})', this)"
+                      class="px-3.5 py-1.5 rounded-full text-[11px] font-medium ${btnClass} transition">
+                Copy Quote
+              </button>
+            </div>
+
+            <!-- Bottom-right Closing Quote Mark -->
+            <div class="serif text-6xl leading-none font-bold ${closeQuoteColor} select-none absolute bottom-3 right-5">”</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function rotateWisdom(direction) {
+      const total = wisdomQuotes.length;
+      wisdomIndex = (wisdomIndex + direction + total) % total;
+      renderWisdomCards();
+    }
+
+    renderWisdomCards();
+
+    // 2. Book Category Filter (All / Self-Help / Fiction)
+    function filterBooks(category, btnElement) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active-filter'));
+      btnElement.classList.add('active-filter');
+
+      document.querySelectorAll('.book-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 3. Accordion Toggle (FAQ)
+    function toggleAccordion(btn) {
+      const item = btn.parentElement;
+      const content = item.querySelector('.accordion-content');
+      const isOpen = item.classList.contains('open');
+
+      if (isOpen) {
+        item.classList.remove('open');
+        content.style.maxHeight = null;
+      } else {
+        item.classList.add('open');
+        content.style.maxHeight = content.scrollHeight + 'px';
+      }
+    }
+
+    // 4. Copy Quote to Clipboard
+    function copyQuote(quoteText, btn) {
+      navigator.clipboard.writeText(quoteText).then(() => {
+        const originalText = btn.innerText;
+        btn.innerText = '✓ Copied!';
+        setTimeout(() => {
+          btn.innerText = originalText;
+        }, 2000);
+      });
+    }
+
+    // 5. Mobile Hamburger Menu Toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 6. Excerpt Modal Controls
+    const excerptModal = document.getElementById('excerpt-modal');
+    function openExcerptModal() {
+      excerptModal.classList.remove('hidden');
+      excerptModal.classList.add('flex');
+    }
+    function closeExcerptModal() {
+      excerptModal.classList.add('hidden');
+      excerptModal.classList.remove('flex');
+    }
+    excerptModal.addEventListener('click', (e) => {
+      if (e.target === excerptModal) closeExcerptModal();
+    });
+
+    // 7. Back-to-Top Visibility on Scroll
+    const backToTopBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 450) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    });
+
+    // 8. Scroll Reveal Animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('active');
+          }, index * 60);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+  </script>
 
 </body>
 </html>
