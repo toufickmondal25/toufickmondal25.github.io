@@ -1,452 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Toufick Mondal | Author &amp; Creative Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toufick Mondal | Author & Photographer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* Reset & Base Styles */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: #241c18; /* Lighter warm coffee-dark theme */
-      color: #f5ebe0;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Navigation Bar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: rgba(28, 21, 18, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(176, 137, 104, 0.15);
-    }
-
-    .nav-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 18px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .nav-brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #e6ccb2;
-      letter-spacing: 0.5px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: #ddb892;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: #f5ebe0;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 90px 24px 70px;
-      text-align: center;
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #b08968;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: 2.8rem;
-      color: #f5ebe0;
-      margin-bottom: 16px;
-      line-height: 1.2;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: #ddb892;
-      margin-bottom: 32px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* Buttons */
-    .btn-primary,
-    .btn-paypal,
-    .btn-secondary {
-      display: inline-block;
-      text-align: center;
-      padding: 11px 20px;
-      border-radius: 6px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-primary {
-      background-color: #b08968;
-      color: #1a1412;
-    }
-
-    .btn-paypal {
-      background-color: #ddb892;
-      color: #1a1412;
-    }
-
-    .btn-secondary {
-      background-color: #3d312a;
-      color: #f5ebe0;
-    }
-
-    .btn-primary:hover,
-    .btn-paypal:hover,
-    .btn-secondary:hover {
-      opacity: 0.88;
-      transform: translateY(-1px);
-    }
-
-    /* Sections Shared */
-    .section {
-      padding: 70px 24px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-header h2 {
-      font-size: 2rem;
-      color: #e6ccb2;
-      margin-bottom: 10px;
-    }
-
-    .section-header p {
-      color: #b08968;
-      font-size: 1rem;
-    }
-
-    /* Store Grid & Borderless Book Cards */
-    .store-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 28px;
-      justify-items: center;
-    }
-
-    .store-card {
-      background-color: #2f2520; /* Clean card without borders */
-      padding: 20px;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 330px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease;
-    }
-
-    .store-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .store-img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      background-color: #3d312a;
-    }
-
-    .store-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-      color: #f5ebe0;
-    }
-
-    .store-desc {
-      font-size: 0.9rem;
-      color: #ddb892;
-      margin-bottom: 16px;
-      line-height: 1.45;
-    }
-
-    .store-price {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #e6ccb2;
-      margin-bottom: 16px;
-    }
-
-    .usd-price {
-      font-size: 0.95rem;
-      font-weight: normal;
-      color: #b08968;
-    }
-
-    .store-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .btn-row > a {
-      flex: 1;
-      padding: 10px 12px;
-    }
-
-    .store-trust-note {
-      text-align: center;
-      margin-top: 40px;
-      font-size: 0.88rem;
-      color: #b08968;
-    }
-
-    .store-trust-note a {
-      color: #e6ccb2;
-      text-decoration: underline;
-    }
-
-    /* Portfolio / Photography Strip */
-    .portfolio-box {
-      background-color: #2f2520;
-      border-radius: 12px;
-      padding: 40px 24px;
-      text-align: center;
-    }
-
-    .portfolio-box p {
-      color: #ddb892;
-      max-width: 600px;
-      margin: 0 auto 24px;
-    }
-
-    .social-links {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* Contact Section */
-    .contact-section {
-      text-align: center;
-      padding: 70px 24px;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .contact-section h2 {
-      font-size: 1.9rem;
-      color: #e6ccb2;
-      margin-bottom: 12px;
-    }
-
-    .contact-section p {
-      color: #ddb892;
-      margin-bottom: 24px;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 26px 20px;
-      font-size: 0.85rem;
-      color: #b08968;
-      background-color: #1c1512;
-      border-top: 1px solid rgba(176, 137, 104, 0.12);
-    }
-
-    /* Mobile Adjustments */
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 2.1rem;
-      }
-      .nav-container {
-        flex-direction: column;
-        gap: 12px;
-      }
-      .nav-links {
-        gap: 18px;
-      }
-    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0b0d10; color: #e5e7eb; }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+    .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .gold-gradient { background: linear-gradient(135deg, #f5d08a 0%, #c59b47 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   </style>
 </head>
-<body>
+<body class="antialiased">
 
-  <!-- Navigation Bar (No About / FAQ) -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="#" class="nav-brand">Toufick Mondal</a>
-      <div class="nav-links">
-        <a href="#store">Store</a>
-        <a href="#photography">Photography</a>
-        <a href="#contact">Contact</a>
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="serif text-2xl font-bold text-white">TOUFICK MONDAL</a>
+      <div class="hidden md:flex space-x-8 text-sm text-gray-300">
+        <a href="#about" class="hover:text-amber-400">About</a>
+        <a href="#books" class="hover:text-amber-400">Books</a>
+        <a href="#photography" class="hover:text-amber-400">Photography</a>
+        <a href="#contact" class="hover:text-amber-400">Connect</a>
       </div>
+      <a href="#books" class="px-4 py-2 text-xs font-semibold uppercase bg-amber-500 text-black rounded-full">Books</a>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header class="hero">
-    <span class="hero-tag">Author &bull; Music Publishing &bull; Photography</span>
-    <h1>Toufick Mondal</h1>
-    <p>Writing self-help and fiction books focused on emotional maturity, clarity, and focus. Explore digital e-books, signed copies, and visual stories.</p>
-    <div class="hero-actions">
-      <a href="#store" class="btn-primary">Browse Books &amp; Store</a>
-      <a href="#contact" class="btn-secondary">Get in Touch</a>
+  <!-- Hero -->
+  <header class="min-h-screen flex items-center justify-center pt-20 px-6 text-center">
+    <div class="max-w-3xl mx-auto">
+      <p class="text-amber-400 text-xs uppercase tracking-[0.3em] mb-4">Author • Street Photographer • Explorer</p>
+      <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+        Words That Heal, <br /><span class="gold-gradient italic">Frames That Speak.</span>
+      </h1>
+      <p class="text-gray-400 text-base md:text-lg mb-10">
+        Writing under <strong class="text-gray-200">T. Mondal</strong> & capturing visual stories through <strong class="text-gray-200">@Lensbytoufick</strong>.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#books" class="px-7 py-3 bg-amber-500 text-black font-semibold rounded-full">Read My Books</a>
+        <a href="#photography" class="px-7 py-3 glass text-white rounded-full">Photo Showcase</a>
+      </div>
     </div>
   </header>
 
-  <!-- Store Section -->
-  <section id="store" class="section">
-    <div class="section-header">
-      <h2>Books &amp; Store</h2>
-      <p>Digital e-books, signed editions, aur Amazon links.</p>
+  <!-- About -->
+  <section id="about" class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-4xl mx-auto text-center space-y-6">
+      <span class="text-amber-400 text-xs uppercase tracking-[0.25em]">Behind The Lens & Pen</span>
+      <h2 class="text-4xl font-bold text-white">Hello, I'm Toufick Mondal.</h2>
+      <p class="text-gray-400 leading-relaxed">
+        Based in West Bengal, India, I am an independent author, mobile street photographer, and music creator. Whether writing self-help books on emotional maturity and focus, crafting fiction, or documenting mornings along the Hooghly River, my work revolves around finding meaning in everyday moments.
+      </p>
     </div>
-
-    <div class="store-grid">
-      <!-- Book 1 -->
-      <div class="store-card">
-        <div>
-          <img src="book-cover-1.jpg" alt="Heal First, Love Later Cover" class="store-img">
-          <h3>Heal First, Love Later</h3>
-          <p class="store-desc">The Art of Emotional Maturity. Available as a digital e-book (PDF) delivered via email.</p>
-        </div>
-        <div>
-          <div class="store-price">₹199 <span class="usd-price">/ $4.99</span></div>
-          <div class="store-buttons">
-            <a href="YOUR_RAZORPAY_PAYMENT_LINK_1" target="_blank" class="btn-primary">Buy in India (UPI / Card)</a>
-            <div class="btn-row">
-              <a href="YOUR_PAYPAL_LINK_1" target="_blank" class="btn-paypal">PayPal ($)</a>
-              <a href="YOUR_AMAZON_LINK_1" target="_blank" class="btn-secondary">Amazon</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Book 2 -->
-      <div class="store-card">
-        <div>
-          <img src="book-cover-2.jpg" alt="Your Focus Your Future Cover" class="store-img">
-          <h3>Your Focus Your Future</h3>
-          <p class="store-desc">A practical guide to building discipline and protecting your focus. Signed copy &amp; digital edition.</p>
-        </div>
-        <div>
-          <div class="store-price">₹299 <span class="usd-price">/ $4.99</span></div>
-          <div class="store-buttons">
-            <a href="YOUR_RAZORPAY_PAYMENT_LINK_2" target="_blank" class="btn-primary">Buy Signed Copy</a>
-            <div class="btn-row">
-              <a href="mailto:YOUR_EMAIL@gmail.com?subject=Order%20Inquiry:%20Your%20Focus%20Your%20Future" class="btn-secondary">Email Order</a>
-              <a href="YOUR_AMAZON_LINK_2" target="_blank" class="btn-secondary">Amazon</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Book 3 -->
-      <div class="store-card">
-        <div>
-          <img src="book-cover-3.jpg" alt="The Reset Button Cover" class="store-img">
-          <h3>The Reset Button</h3>
-          <p class="store-desc">Step back, clear your mind, and restart stronger. Instant digital copy via email.</p>
-        </div>
-        <div>
-          <div class="store-price">₹149 <span class="usd-price">/ $3.99</span></div>
-          <div class="store-buttons">
-            <a href="YOUR_RAZORPAY_PAYMENT_LINK_3" target="_blank" class="btn-primary">Buy in India (UPI / Card)</a>
-            <div class="btn-row">
-              <a href="YOUR_PAYPAL_LINK_3" target="_blank" class="btn-paypal">PayPal ($)</a>
-              <a href="YOUR_AMAZON_LINK_3" target="_blank" class="btn-secondary">Amazon</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <p class="store-trust-note">
-      Secure payments via Razorpay (UPI, Cards, Net Banking) &amp; PayPal. Digital files are delivered via email.<br>
-      Order support: <a href="mailto:YOUR_EMAIL@gmail.com">YOUR_EMAIL@gmail.com</a>
-    </p>
   </section>
 
-  <!-- Photography Section -->
-  <section id="photography" class="section">
-    <div class="portfolio-box">
-      <div class="section-header" style="margin-bottom: 16px;">
-        <h2>Photography &amp; Visuals</h2>
-      </div>
-      <p>Street, architectural, and botanical photography captured under <strong>Lensbytoufick</strong>.</p>
-      <div class="social-links">
-        <a href="https://instagram.com/Lensbytoufick" target="_blank" class="btn-secondary">Instagram</a>
-        <a href="https://pinterest.com/Lensbytoufick" target="_blank" class="btn-secondary">Pinterest</a>
-        <a href="https://www.shutterstock.com/g/ToufickMondal" target="_blank" class="btn-secondary">Shutterstock</a>
-        <a href="https://www.behance.net/" target="_blank" class="btn-secondary">Behance</a>
+  <!-- Books -->
+  <section id="books" class="py-20 px-6 bg-white/[0.015] border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold text-white text-center mb-12">The Bookshelf</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-6">
+          <span class="text-xs text-amber-400">Self-Help • 2026</span>
+          <h3 class="text-2xl font-bold text-white mt-2 mb-2">Heal First, Love Later</h3>
+          <p class="text-gray-400 text-sm mb-4">The Art of Emotional Maturity — building inner stability and healthy relationships.</p>
+          <a href="https://www.amazon.com" target="_blank" class="text-amber-400 text-sm font-medium">Get the Book →</a>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <span class="text-xs text-amber-400">Self-Help • 2025</span>
+          <h3 class="text-2xl font-bold text-white mt-2 mb-2">The Reset Button</h3>
+          <p class="text-gray-400 text-sm mb-4">Practical strategies for breaking free from burnout and rebuilding daily momentum.</p>
+          <a href="https://www.amazon.com" target="_blank" class="text-amber-400 text-sm font-medium">Get the Book →</a>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <span class="text-xs text-amber-400">Self-Help • 2025</span>
+          <h3 class="text-2xl font-bold text-white mt-2 mb-2">Your Focus Your Future</h3>
+          <p class="text-gray-400 text-sm mb-4">Master attention in a distracted world to shape long-term growth.</p>
+          <a href="https://www.amazon.com" target="_blank" class="text-amber-400 text-sm font-medium">Get the Book →</a>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <span class="text-xs text-emerald-400">Fiction • New</span>
+          <h3 class="text-2xl font-bold text-white mt-2 mb-2">Where Broken Roads Meet</h3>
+          <p class="text-gray-400 text-sm mb-4">An evocative story of crossing paths, unspoken histories, and starting over.</p>
+          <a href="https://www.amazon.com" target="_blank" class="text-emerald-400 text-sm font-medium">View Details →</a>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <span class="text-xs text-emerald-400">Fiction • New</span>
+          <h3 class="text-2xl font-bold text-white mt-2 mb-2">Letters Never Sent</h3>
+          <p class="text-gray-400 text-sm mb-4">A moving narrative built around words left unsaid and lingering memories.</p>
+          <a href="https://www.amazon.com" target="_blank" class="text-emerald-400 text-sm font-medium">View Details →</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="contact-section">
-    <h2>Contact</h2>
-    <p>Questions about book orders, signed copies, or collaborations? Send an email directly.</p>
-    <a href="mailto:YOUR_EMAIL@gmail.com" class="btn-primary">Email Toufick Mondal</a>
+  <!-- Photography -->
+  <section id="photography" class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex justify-between items-end mb-10">
+        <div>
+          <span class="text-amber-400 text-xs uppercase tracking-[0.25em]">@Lensbytoufick</span>
+          <h2 class="text-4xl font-bold text-white mt-1">Monsoon Along the Hooghly</h2>
+        </div>
+        <a href="https://www.behance.net" target="_blank" class="text-sm text-amber-400">Behance ↗</a>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <img src="https://images.unsplash.com/photo-1558431382-27e303142255?auto=format&fit=crop&w=800&q=80" alt="Kolkata" class="rounded-2xl aspect-[4/5] object-cover w-full" />
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="River" class="rounded-2xl aspect-[4/5] object-cover w-full" />
+        <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=800&q=80" alt="Tracks" class="rounded-2xl aspect-[4/5] object-cover w-full" />
+      </div>
+    </div>
   </section>
 
   <!-- Footer -->
-  <footer>
-    &copy; 2026 Toufick Mondal. All rights reserved.
+  <footer id="contact" class="py-16 px-6 border-t border-white/10 text-center">
+    <h2 class="text-3xl font-bold text-white mb-4">Let’s Connect</h2>
+    <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400 mb-6">
+      <a href="https://www.amazon.com" target="_blank" class="hover:text-amber-400">Amazon Author</a>
+      <a href="https://www.behance.net" target="_blank" class="hover:text-amber-400">Behance</a>
+      <a href="https://www.instagram.com" target="_blank" class="hover:text-amber-400">Instagram (@Lensbytoufick)</a>
+    </div>
+    <p class="text-xs text-gray-600">© 2026 Toufick Mondal (T. Mondal). All rights reserved.</p>
   </footer>
 
 </body>
