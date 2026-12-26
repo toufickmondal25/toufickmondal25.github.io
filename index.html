@@ -28,7 +28,7 @@
       text-decoration: none;
     }
 
-    /* Navigation Bar (No About / FAQ) */
+    /* Navigation Bar */
     .navbar {
       position: sticky;
       top: 0;
@@ -58,7 +58,6 @@
       display: flex;
       gap: 24px;
       align-items: center;
-      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -74,7 +73,7 @@
 
     /* Hero Section */
     .hero {
-      padding: 90px 24px 65px;
+      padding: 90px 24px 70px;
       text-align: center;
       max-width: 820px;
       margin: 0 auto;
@@ -149,16 +148,16 @@
       transform: translateY(-1px);
     }
 
-    /* Shared Section Styles */
+    /* Sections Shared */
     .section {
-      padding: 68px 24px;
+      padding: 70px 24px;
       max-width: 1100px;
       margin: 0 auto;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 45px;
     }
 
     .section-header h2 {
@@ -181,11 +180,11 @@
     }
 
     .store-card {
-      background-color: #2f2520;
+      background-color: #2f2520; /* Clean card without borders */
       padding: 20px;
       border-radius: 12px;
       width: 100%;
-      max-width: 340px;
+      max-width: 330px;
       text-align: left;
       display: flex;
       flex-direction: column;
@@ -204,7 +203,6 @@
       border-radius: 8px;
       margin-bottom: 16px;
       background-color: #3d312a;
-      display: block;
     }
 
     .store-card h3 {
@@ -251,7 +249,7 @@
 
     .store-trust-note {
       text-align: center;
-      margin-top: 38px;
+      margin-top: 40px;
       font-size: 0.88rem;
       color: #b08968;
     }
@@ -259,117 +257,6 @@
     .store-trust-note a {
       color: #e6ccb2;
       text-decoration: underline;
-    }
-
-    /* Substack Category Filter Tabs */
-    .category-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
-    }
-
-    .cat-btn {
-      background-color: #2f2520;
-      color: #ddb892;
-      border: none;
-      padding: 8px 18px;
-      border-radius: 20px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .cat-btn:hover,
-    .cat-btn.active {
-      background-color: #b08968;
-      color: #1a1412;
-      font-weight: 600;
-    }
-
-    /* Substack Posts Grid with Thumbnail Images */
-    .posts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 26px;
-    }
-
-    .post-card {
-      background-color: #2f2520;
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: left;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .post-card:hover {
-      transform: translateY(-4px);
-      background-color: #382c26;
-    }
-
-    .post-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      background-color: #3d312a;
-      display: block;
-    }
-
-    .post-content {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
-    }
-
-    .post-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .post-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #1a1412;
-      background-color: #ddb892;
-      padding: 3px 10px;
-      border-radius: 12px;
-    }
-
-    .post-date {
-      font-size: 0.8rem;
-      color: #b08968;
-    }
-
-    .post-card h3 {
-      font-size: 1.15rem;
-      color: #f5ebe0;
-      margin-bottom: 8px;
-      line-height: 1.35;
-    }
-
-    .post-card p {
-      font-size: 0.9rem;
-      color: #ddb892;
-      margin-bottom: 16px;
-      line-height: 1.48;
-    }
-
-    .read-more {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #e6ccb2;
-      margin-top: auto;
     }
 
     /* Portfolio / Photography Strip */
@@ -396,7 +283,7 @@
     /* Contact Section */
     .contact-section {
       text-align: center;
-      padding: 68px 24px;
+      padding: 70px 24px;
       max-width: 700px;
       margin: 0 auto;
     }
@@ -425,28 +312,26 @@
     /* Mobile Adjustments */
     @media (max-width: 600px) {
       .hero h1 {
-        font-size: 2.15rem;
+        font-size: 2.1rem;
       }
       .nav-container {
         flex-direction: column;
         gap: 12px;
       }
       .nav-links {
-        gap: 16px;
-        justify-content: center;
+        gap: 18px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation Bar -->
+  <!-- Navigation Bar (No About / FAQ) -->
   <nav class="navbar">
     <div class="nav-container">
       <a href="#" class="nav-brand">Toufick Mondal</a>
       <div class="nav-links">
         <a href="#store">Store</a>
-        <a href="#substack">Substack</a>
         <a href="#photography">Photography</a>
         <a href="#contact">Contact</a>
       </div>
@@ -455,12 +340,12 @@
 
   <!-- Hero Section -->
   <header class="hero">
-    <span class="hero-tag">Author &bull; Photography</span>
+    <span class="hero-tag">Author &bull; Music Publishing &bull; Photography</span>
     <h1>Toufick Mondal</h1>
-    <p>Writing self-help and fiction books focused on emotional maturity, clarity, and focus. Explore digital e-books, signed copies, Substack posts, and visual stories.</p>
+    <p>Writing self-help and fiction books focused on emotional maturity, clarity, and focus. Explore digital e-books, signed copies, and visual stories.</p>
     <div class="hero-actions">
       <a href="#store" class="btn-primary">Browse Books &amp; Store</a>
-      <a href="https://substack.com/@toufickmondal" target="_blank" class="btn-secondary">Read on Substack</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
     </div>
   </header>
 
@@ -536,117 +421,13 @@
     </p>
   </section>
 
-  <!-- Substack Posts Section with Images & Category Filter -->
-  <section id="substack" class="section">
-    <div class="section-header">
-      <h2>Substack Posts &amp; Updates</h2>
-      <p>Category onujayi amar latest writings, sneak peeks, quote cards, ar photography notes dekhun.</p>
-    </div>
-
-    <!-- Category Filter Buttons -->
-    <div class="category-tabs">
-      <button class="cat-btn active" onclick="filterPosts('all', this)">All</button>
-      <button class="cat-btn" onclick="filterPosts('books', this)">Book Updates</button>
-      <button class="cat-btn" onclick="filterPosts('stories', this)">Sneak Peeks</button>
-      <button class="cat-btn" onclick="filterPosts('quotes', this)">Quote Cards</button>
-      <button class="cat-btn" onclick="filterPosts('photography', this)">Photography</button>
-    </div>
-
-    <!-- Posts Grid -->
-    <div class="posts-grid" id="postsGrid">
-      <!-- Post 1: Book Update -->
-      <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="books">
-        <img src="post-letters-never-sent.jpg" alt="Letters Never Sent Post Thumbnail" class="post-thumb">
-        <div class="post-content">
-          <div>
-            <div class="post-meta">
-              <span class="post-badge">Book Updates</span>
-              <span class="post-date">Dec 2026</span>
-            </div>
-            <h3>Letters Never Sent — Now on Substack</h3>
-            <p>Anwesha ar Rayan Sen-er Kolkata-based second-chance romance golper update ar behind-the-scenes kotha.</p>
-          </div>
-          <span class="read-more">Read on Substack &rarr;</span>
-        </div>
-      </a>
-
-      <!-- Post 2: Sneak Peek -->
-      <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="stories">
-        <img src="post-where-broken-roads-meet.jpg" alt="Where Broken Roads Meet Sneak Peek" class="post-thumb">
-        <div class="post-content">
-          <div>
-            <div class="post-meta">
-              <span class="post-badge">Sneak Peeks</span>
-              <span class="post-date">Dec 2026</span>
-            </div>
-            <h3>Where Broken Roads Meet — Free Sneak Peek</h3>
-            <p>Aarav ar Meera-r golper prothom kichu line ar free chapter preview.</p>
-          </div>
-          <span class="read-more">Read on Substack &rarr;</span>
-        </div>
-      </a>
-
-      <!-- Post 3: Welcome Post -->
-      <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="books">
-        <img src="post-welcome.jpg" alt="Welcome to My Creative Space" class="post-thumb">
-        <div class="post-content">
-          <div>
-            <div class="post-meta">
-              <span class="post-badge">Book Updates</span>
-              <span class="post-date">Dec 2026</span>
-            </div>
-            <h3>Welcome to My Creative Space</h3>
-            <p>Lekhalekhi, notun boi-er update ar creative journey niye amar prothom welcome post.</p>
-          </div>
-          <span class="read-more">Read on Substack &rarr;</span>
-        </div>
-      </a>
-
-      <!-- Post 4: Quote Card -->
-      <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="quotes">
-        <img src="post-quote-card.jpg" alt="Notes on Healing and Letting Go" class="post-thumb">
-        <div class="post-content">
-          <div>
-            <div class="post-meta">
-              <span class="post-badge">Quote Cards</span>
-              <span class="post-date">Dec 2026</span>
-            </div>
-            <h3>Notes on Healing &amp; Letting Go</h3>
-            <p>Heal First, Love Later ebong Letters Never Sent theke bachhai kora kichu short quote cards.</p>
-          </div>
-          <span class="read-more">View Note &rarr;</span>
-        </div>
-      </a>
-
-      <!-- Post 5: Photography -->
-      <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="photography">
-        <img src="post-photography.jpg" alt="Monsoon Along the Hooghly" class="post-thumb">
-        <div class="post-content">
-          <div>
-            <div class="post-meta">
-              <span class="post-badge">Photography</span>
-              <span class="post-date">Dec 2026</span>
-            </div>
-            <h3>Monsoon Along the Hooghly</h3>
-            <p>Prinsep Ghat, Vidyasagar Setu ar Kolkata-r street photography stories.</p>
-          </div>
-          <span class="read-more">View Gallery &rarr;</span>
-        </div>
-      </a>
-    </div>
-
-    <div style="text-align: center; margin-top: 34px;">
-      <a href="https://substack.com/@toufickmondal" target="_blank" class="btn-primary">Follow on Substack</a>
-    </div>
-  </section>
-
-  <!-- Photography Portfolio Section -->
+  <!-- Photography Section -->
   <section id="photography" class="section">
     <div class="portfolio-box">
       <div class="section-header" style="margin-bottom: 16px;">
         <h2>Photography &amp; Visuals</h2>
       </div>
-      <p>Street, architectural, and nature photography captured under <strong>Lensbytoufick</strong>.</p>
+      <p>Street, architectural, and botanical photography captured under <strong>Lensbytoufick</strong>.</p>
       <div class="social-links">
         <a href="https://instagram.com/Lensbytoufick" target="_blank" class="btn-secondary">Instagram</a>
         <a href="https://pinterest.com/Lensbytoufick" target="_blank" class="btn-secondary">Pinterest</a>
@@ -667,24 +448,6 @@
   <footer>
     &copy; 2026 Toufick Mondal. All rights reserved.
   </footer>
-
-  <!-- Category Filter Script -->
-  <script>
-    function filterPosts(category, btn) {
-      const buttons = document.querySelectorAll('.cat-btn');
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const cards = document.querySelectorAll('.post-card');
-      cards.forEach(card => {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-  </script>
 
 </body>
 </html>
