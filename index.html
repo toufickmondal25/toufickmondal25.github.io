@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Toufick Mondal | Author &amp; Creative Portfolio</title>
   <style>
-    /* =========================================
-       1. Reset & Base Styles
-       ========================================= */
+    /* Reset & Base Styles */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -30,14 +28,7 @@
       text-decoration: none;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    /* =========================================
-       2. Navigation Bar (No About / FAQ)
-       ========================================= */
+    /* Navigation Bar (No About / FAQ) */
     .navbar {
       position: sticky;
       top: 0;
@@ -67,6 +58,7 @@
       display: flex;
       gap: 24px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -80,11 +72,9 @@
       color: #f5ebe0;
     }
 
-    /* =========================================
-       3. Hero Section
-       ========================================= */
+    /* Hero Section */
     .hero {
-      padding: 90px 24px 60px;
+      padding: 90px 24px 65px;
       text-align: center;
       max-width: 820px;
       margin: 0 auto;
@@ -107,7 +97,7 @@
     }
 
     .hero p {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       color: #ddb892;
       margin-bottom: 32px;
       max-width: 600px;
@@ -122,9 +112,7 @@
       flex-wrap: wrap;
     }
 
-    /* =========================================
-       4. Buttons
-       ========================================= */
+    /* Buttons */
     .btn-primary,
     .btn-paypal,
     .btn-secondary {
@@ -161,11 +149,9 @@
       transform: translateY(-1px);
     }
 
-    /* =========================================
-       5. Shared Section Layout
-       ========================================= */
+    /* Shared Section Styles */
     .section {
-      padding: 65px 24px;
+      padding: 68px 24px;
       max-width: 1100px;
       margin: 0 auto;
     }
@@ -186,9 +172,7 @@
       font-size: 1rem;
     }
 
-    /* =========================================
-       6. Store Grid & Borderless Book Cards
-       ========================================= */
+    /* Store Grid & Borderless Book Cards */
     .store-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -201,7 +185,7 @@
       padding: 20px;
       border-radius: 12px;
       width: 100%;
-      max-width: 330px;
+      max-width: 340px;
       text-align: left;
       display: flex;
       flex-direction: column;
@@ -220,6 +204,7 @@
       border-radius: 8px;
       margin-bottom: 16px;
       background-color: #3d312a;
+      display: block;
     }
 
     .store-card h3 {
@@ -276,9 +261,7 @@
       text-decoration: underline;
     }
 
-    /* =========================================
-       7. Substack Posts with Images & Categories
-       ========================================= */
+    /* Substack Category Filter Tabs */
     .category-tabs {
       display: flex;
       justify-content: center;
@@ -306,9 +289,10 @@
       font-weight: 600;
     }
 
+    /* Substack Posts Grid with Thumbnail Images */
     .posts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 26px;
     }
 
@@ -330,9 +314,10 @@
 
     .post-thumb {
       width: 100%;
-      aspect-ratio: 16 / 9; /* Matches 1600x900 Substack graphics */
+      aspect-ratio: 16 / 9;
       object-fit: cover;
       background-color: #3d312a;
+      display: block;
     }
 
     .post-content {
@@ -352,7 +337,7 @@
 
     .post-badge {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: #1a1412;
@@ -369,7 +354,7 @@
     .post-card h3 {
       font-size: 1.15rem;
       color: #f5ebe0;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       line-height: 1.35;
     }
 
@@ -377,7 +362,7 @@
       font-size: 0.9rem;
       color: #ddb892;
       margin-bottom: 16px;
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     .read-more {
@@ -387,9 +372,7 @@
       margin-top: auto;
     }
 
-    /* =========================================
-       8. Photography Portfolio Box
-       ========================================= */
+    /* Portfolio / Photography Strip */
     .portfolio-box {
       background-color: #2f2520;
       border-radius: 12px;
@@ -410,12 +393,10 @@
       flex-wrap: wrap;
     }
 
-    /* =========================================
-       9. Contact & Footer
-       ========================================= */
+    /* Contact Section */
     .contact-section {
       text-align: center;
-      padding: 65px 24px;
+      padding: 68px 24px;
       max-width: 700px;
       margin: 0 auto;
     }
@@ -431,6 +412,7 @@
       margin-bottom: 24px;
     }
 
+    /* Footer */
     footer {
       text-align: center;
       padding: 26px 20px;
@@ -443,7 +425,7 @@
     /* Mobile Adjustments */
     @media (max-width: 600px) {
       .hero h1 {
-        font-size: 2.1rem;
+        font-size: 2.15rem;
       }
       .nav-container {
         flex-direction: column;
@@ -451,7 +433,6 @@
       }
       .nav-links {
         gap: 16px;
-        flex-wrap: wrap;
         justify-content: center;
       }
     }
@@ -474,12 +455,12 @@
 
   <!-- Hero Section -->
   <header class="hero">
-    <span class="hero-tag">Author &bull; Music Publishing &bull; Photography</span>
+    <span class="hero-tag">Author &bull; Photography</span>
     <h1>Toufick Mondal</h1>
-    <p>Writing self-help and fiction books focused on emotional maturity, clarity, and focus. Explore digital e-books, signed copies, stories, and visual work.</p>
+    <p>Writing self-help and fiction books focused on emotional maturity, clarity, and focus. Explore digital e-books, signed copies, Substack posts, and visual stories.</p>
     <div class="hero-actions">
-      <a href="#store" class="btn-primary">Browse Store</a>
-      <a href="#substack" class="btn-secondary">Read Substack Posts</a>
+      <a href="#store" class="btn-primary">Browse Books &amp; Store</a>
+      <a href="https://substack.com/@toufickmondal" target="_blank" class="btn-secondary">Read on Substack</a>
     </div>
   </header>
 
@@ -494,7 +475,7 @@
       <!-- Book 1 -->
       <div class="store-card">
         <div>
-          <img src="images/heal-first-love-later.jpg" alt="Heal First, Love Later Cover" class="store-img">
+          <img src="book-cover-1.jpg" alt="Heal First, Love Later Cover" class="store-img">
           <h3>Heal First, Love Later</h3>
           <p class="store-desc">The Art of Emotional Maturity. Available as a digital e-book (PDF) delivered via email.</p>
         </div>
@@ -513,7 +494,7 @@
       <!-- Book 2 -->
       <div class="store-card">
         <div>
-          <img src="images/your-focus-your-future.jpg" alt="Your Focus Your Future Cover" class="store-img">
+          <img src="book-cover-2.jpg" alt="Your Focus Your Future Cover" class="store-img">
           <h3>Your Focus Your Future</h3>
           <p class="store-desc">A practical guide to building discipline and protecting your focus. Signed copy &amp; digital edition.</p>
         </div>
@@ -532,7 +513,7 @@
       <!-- Book 3 -->
       <div class="store-card">
         <div>
-          <img src="images/the-reset-button.jpg" alt="The Reset Button Cover" class="store-img">
+          <img src="book-cover-3.jpg" alt="The Reset Button Cover" class="store-img">
           <h3>The Reset Button</h3>
           <p class="store-desc">Step back, clear your mind, and restart stronger. Instant digital copy via email.</p>
         </div>
@@ -555,14 +536,14 @@
     </p>
   </section>
 
-  <!-- Substack Posts Section (with 16:9 Thumbnails & Category Filter) -->
+  <!-- Substack Posts Section with Images & Category Filter -->
   <section id="substack" class="section">
     <div class="section-header">
       <h2>Substack Posts &amp; Updates</h2>
       <p>Category onujayi amar latest writings, sneak peeks, quote cards, ar photography notes dekhun.</p>
     </div>
 
-    <!-- Category Filter Tabs -->
+    <!-- Category Filter Buttons -->
     <div class="category-tabs">
       <button class="cat-btn active" onclick="filterPosts('all', this)">All</button>
       <button class="cat-btn" onclick="filterPosts('books', this)">Book Updates</button>
@@ -575,7 +556,7 @@
     <div class="posts-grid" id="postsGrid">
       <!-- Post 1: Book Update -->
       <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="books">
-        <img src="images/letters-never-sent-post.jpg" alt="Letters Never Sent Post Thumbnail" class="post-thumb">
+        <img src="post-letters-never-sent.jpg" alt="Letters Never Sent Post Thumbnail" class="post-thumb">
         <div class="post-content">
           <div>
             <div class="post-meta">
@@ -591,7 +572,7 @@
 
       <!-- Post 2: Sneak Peek -->
       <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="stories">
-        <img src="images/where-broken-roads-meet-post.jpg" alt="Where Broken Roads Meet Sneak Peek" class="post-thumb">
+        <img src="post-where-broken-roads-meet.jpg" alt="Where Broken Roads Meet Sneak Peek" class="post-thumb">
         <div class="post-content">
           <div>
             <div class="post-meta">
@@ -607,7 +588,7 @@
 
       <!-- Post 3: Welcome Post -->
       <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="books">
-        <img src="images/welcome-post.jpg" alt="Welcome to My Creative Space" class="post-thumb">
+        <img src="post-welcome.jpg" alt="Welcome to My Creative Space" class="post-thumb">
         <div class="post-content">
           <div>
             <div class="post-meta">
@@ -621,9 +602,9 @@
         </div>
       </a>
 
-      <!-- Post 4: Quote Cards -->
+      <!-- Post 4: Quote Card -->
       <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="quotes">
-        <img src="images/quote-card-healing.jpg" alt="Notes on Healing Quote Card" class="post-thumb">
+        <img src="post-quote-card.jpg" alt="Notes on Healing and Letting Go" class="post-thumb">
         <div class="post-content">
           <div>
             <div class="post-meta">
@@ -639,7 +620,7 @@
 
       <!-- Post 5: Photography -->
       <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="photography">
-        <img src="images/monsoon-hooghly-post.jpg" alt="Monsoon Along the Hooghly" class="post-thumb">
+        <img src="post-photography.jpg" alt="Monsoon Along the Hooghly" class="post-thumb">
         <div class="post-content">
           <div>
             <div class="post-meta">
@@ -659,7 +640,7 @@
     </div>
   </section>
 
-  <!-- Photography Section -->
+  <!-- Photography Portfolio Section -->
   <section id="photography" class="section">
     <div class="portfolio-box">
       <div class="section-header" style="margin-bottom: 16px;">
@@ -687,7 +668,7 @@
     &copy; 2026 Toufick Mondal. All rights reserved.
   </footer>
 
-  <!-- JavaScript for Substack Category Filter -->
+  <!-- Category Filter Script -->
   <script>
     function filterPosts(category, btn) {
       const buttons = document.querySelectorAll('.cat-btn');
