@@ -178,6 +178,100 @@
       transform: translateY(-6px);
       box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.45);
     }
+    /* Category Filter Tabs */
+.category-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.cat-btn {
+  background-color: #2f2520;
+  color: #ddb892;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cat-btn:hover,
+.cat-btn.active {
+  background-color: #b08968;
+  color: #1a1412;
+  font-weight: 600;
+}
+
+/* Substack Posts Grid (Borderless Warm Coffee Cards) */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 24px;
+}
+
+.post-card {
+  background-color: #2f2520;
+  padding: 22px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+  background-color: #382c26;
+}
+
+.post-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.post-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #1a1412;
+  background-color: #ddb892;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.post-date {
+  font-size: 0.8rem;
+  color: #b08968;
+}
+
+.post-card h3 {
+  font-size: 1.15rem;
+  color: #f5ebe0;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.post-card p {
+  font-size: 0.9rem;
+  color: #ddb892;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.read-more {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #e6ccb2;
+}
+
   </style>
 </head>
 <body class="antialiased">
@@ -193,7 +287,6 @@
         <a href="#wisdom" class="hover:text-[#D8C3B0] transition">Wisdom</a>
         <a href="#photography" class="hover:text-[#D8C3B0] transition">Shutterstock</a>
         <a href="#behance" class="hover:text-[#D8C3B0] transition">Behance</a>
-        <a href="https://substack.com/@toufickmondal" target="_blank">Substack</a>
         <a href="#contact" class="hover:text-[#D8C3B0] transition">Contact</a>
       </div>
 
@@ -546,19 +639,84 @@
     </div>
   </section>
 
-  <!-- Substack / Newsletter Section -->
-<section id="substack" class="section">
-  <div class="portfolio-box">
-    <div class="section-header" style="margin-bottom: 16px;">
-      <h2>Substack &amp; Updates</h2>
-    </div>
-    <p>Notun boi-er update, chhoto golpo, ar writing journey porte amar Substack-e join korun.</p>
-    <div class="social-links">
-      <a href="https://substack.com/@toufickmondal" target="_blank" class="btn-primary">Follow on Substack</a>
-    </div>
+  <section id="substack" class="section">
+  <div class="section-header">
+    <h2>Substack Posts &amp; Updates</h2>
+    <p>Category onujayi amar latest writings, sneak peeks ar photography notes dekhun.</p>
+  </div>
+
+  <!-- Category Filter Buttons -->
+  <div class="category-tabs">
+    <button class="cat-btn active" onclick="filterPosts('all', this)">All</button>
+    <button class="cat-btn" onclick="filterPosts('books', this)">Book Updates</button>
+    <button class="cat-btn" onclick="filterPosts('stories', this)">Sneak Peeks</button>
+    <button class="cat-btn" onclick="filterPosts('quotes', this)">Quote Cards</button>
+    <button class="cat-btn" onclick="filterPosts('photography', this)">Photography</button>
+  </div>
+
+  <!-- Posts Grid -->
+  <div class="posts-grid" id="postsGrid">
+    <!-- Post 1: Book Update -->
+    <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="books">
+      <div class="post-meta">
+        <span class="post-badge">Book Updates</span>
+        <span class="post-date">Dec 2026</span>
+      </div>
+      <h3>Letters Never Sent — Now on Substack</h3>
+      <p>Anwesha ar Rayan Sen-er Kolkata-based second-chance romance golper update ar behind-the-scenes kotha.</p>
+      <span class="read-more">Read on Substack &rarr;</span>
+    </a>
+
+    <!-- Post 2: Sneak Peek -->
+    <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="stories">
+      <div class="post-meta">
+        <span class="post-badge">Sneak Peeks</span>
+        <span class="post-date">Dec 2026</span>
+      </div>
+      <h3>Where Broken Roads Meet — Free Sneak Peek</h3>
+      <p>Aarav ar Meera-r golper prothom kichu line ar free chapter preview.</p>
+      <span class="read-more">Read on Substack &rarr;</span>
+    </a>
+
+    <!-- Post 3: Welcome / Culture -->
+    <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="books">
+      <div class="post-meta">
+        <span class="post-badge">Book Updates</span>
+        <span class="post-date">Dec 2026</span>
+      </div>
+      <h3>Welcome to My Creative Space</h3>
+      <p>Lekhalekhi, notun boi-er update ar creative journey niye amar prothom welcome post.</p>
+      <span class="read-more">Read on Substack &rarr;</span>
+    </a>
+
+    <!-- Post 4: Quote Card -->
+    <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="quotes">
+      <div class="post-meta">
+        <span class="post-badge">Quote Cards</span>
+        <span class="post-date">Dec 2026</span>
+      </div>
+      <h3>Notes on Healing &amp; Letting Go</h3>
+      <p>Heal First, Love Later ebong Letters Never Sent theke bachhai kora kichu short quote cards.</p>
+      <span class="read-more">View Note &rarr;</span>
+    </a>
+
+    <!-- Post 5: Photography -->
+    <a href="https://substack.com/@toufickmondal" target="_blank" class="post-card" data-category="photography">
+      <div class="post-meta">
+        <span class="post-badge">Photography</span>
+        <span class="post-date">Dec 2026</span>
+      </div>
+      <h3>Monsoon Along the Hooghly</h3>
+      <p>Prinsep Ghat, Vidyasagar Setu ar Kolkata-r street photography stories.</p>
+      <span class="read-more">View Gallery &rarr;</span>
+    </a>
+  </div>
+
+  <div style="text-align: center; margin-top: 32px;">
+    <a href="https://substack.com/@toufickmondal" target="_blank" class="btn-primary">Follow on Substack</a>
   </div>
 </section>
-  
+
 
   <!-- FAQ Section (Dark Espresso Theme + White Cards) -->
   <section id="faq" class="py-20 px-6 section-dark border-t border-white/10">
@@ -917,6 +1075,24 @@
 
     revealElements.forEach((el) => revealObserver.observe(el));
   </script>
+<script>
+  function filterPosts(category, btn) {
+    // Active button style update
+    const buttons = document.querySelectorAll('.cat-btn');
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
 
+    // Filter cards
+    const cards = document.querySelectorAll('.post-card');
+    cards.forEach(card => {
+      if (category === 'all' || card.getAttribute('data-category') === category) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+  
 </body>
 </html>
